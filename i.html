@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KIỂM TRA NỘI DUNG LUẬT ANGTĐB - MÔ TÔ & Ô TÔ</title>
- <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -31,11 +31,10 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-800">
 
-  <!-- HEADER QUÂN ĐỘI -->
   <header class="military-gradient text-white shadow-lg sticky top-0 z-40 border-b-4 border-amber-400">
     <div class="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between">
       <div class="flex items-center space-x-2.5">
-               <img src="logo.png" alt="Logo" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400 shadow-inner shrink-0 bg-white" />
+        <img src="logo.png" alt="Logo" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400 shadow-inner shrink-0 bg-white" />
         <div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Hệ Thống Kiểm Tra Trực Tuyến</span>
@@ -46,7 +45,6 @@
           <h1 class="text-sm sm:text-base font-extrabold leading-tight">BẢO ĐẢM AN TOÀN GIAO THÔNG ĐƯỜNG BỘ</h1>
         </div>
       </div>
-
       <div class="flex items-center space-x-2">
         <span id="examStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/30 border border-emerald-300 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -60,40 +58,24 @@
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
   <main class="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-5 pb-24">
 
-    <!-- 1. MÀN HÌNH ĐĂNG KÝ -->
     <section id="screenRegister" class="max-w-lg mx-auto mt-2">
-          <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-        <!-- KHỐI HEADER -->
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
         <div class="bg-slate-900 text-white p-4 text-center border-b border-slate-800">
-          
-          <!-- HÀNG 1: Logo và Huy hiệu (CHÚ Ý THẺ IMG Ở DƯỚI) -->
           <div class="flex items-center justify-center gap-2.5 mb-3">
-                      
             <span class="inline-block px-5 py-1.5 rounded-full bg-red-600 text-yellow-400 border-2 border-yellow-500 text-sm sm:text-base font-extrabold uppercase tracking-widest shadow-lg drop-shadow-md">
               TRUNG ĐOÀN 176
             </span>
           </div>
-          
-          <!-- HÀNG 2: Dòng chữ Kiểm tra kiến thức -->
           <div class="mb-2">
             <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/30 text-xs font-bold uppercase tracking-wider">
               KIỂM TRA KIẾN THỨC ATGTĐB
             </span>
           </div>
-
-          <!-- HÀNG 3: Tiêu đề chính -->
-          <h2 class="text-lg font-extrabold uppercase tracking-wide mt-2">
-            Thông Tin Quân Nhân Dự Thi
-          </h2>
-          <p class="text-xs text-slate-400 mt-1">
-            Chọn nội dung kiểm tra: Xe Mô tô (250 câu) hoặc Xe Ô tô (600 câu)
-          </p>
-          
+          <h2 class="text-lg font-extrabold uppercase tracking-wide mt-2">Thông Tin Quân Nhân Dự Thi</h2>
+          <p class="text-xs text-slate-400 mt-1">Chọn nội dung kiểm tra: Xe Mô tô (250 câu) hoặc Xe Ô tô (600 câu)</p>
         </div>
- 
 
         <div class="p-3.5 bg-slate-100 border-b border-slate-200">
           <label class="block text-[11px] font-extrabold uppercase text-slate-700 mb-2 text-center">
@@ -107,7 +89,6 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-200/80 text-green-900">Bộ 250 câu • 25 câu / 19p</span>
             </button>
-
             <button type="button" id="btnSelectOto" onclick="switchVehicleType('oto')"
               class="p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center justify-center gap-1 transition">
               <div class="flex items-center gap-1.5 font-extrabold text-xs sm:text-sm uppercase">
@@ -132,7 +113,6 @@
             <input type="text" id="inpName" required placeholder="VD: Nguyễn Văn A"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-green-700 outline-none text-sm font-semibold" />
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Cấp bậc <span class="text-red-500">*</span></label>
@@ -151,7 +131,6 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-green-700 outline-none text-sm font-medium" />
             </div>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Đơn vị <span class="text-red-500">*</span></label>
@@ -167,9 +146,7 @@
               <select id="inpExamMode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-green-700 outline-none text-sm font-semibold bg-slate-50"></select>
             </div>
           </div>
-
           <div id="registerBlockAlert" class="hidden p-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs font-semibold"></div>
-
           <button type="submit" id="btnStartExamSubmit" class="w-full py-3.5 rounded-xl military-gradient hover:opacity-95 text-white font-extrabold text-sm uppercase tracking-wider shadow-lg flex items-center justify-center space-x-2 transition">
             <i class="fa-solid fa-play"></i>
             <span id="btnStartExamText">Bắt Đầu Làm Bài Sát Hạch Mô Tô</span>
@@ -183,7 +160,6 @@
       </div>
     </section>
 
-    <!-- 2. MÀN HÌNH LÀM BÀI THI -->
     <section id="screenExam" class="hidden space-y-3">
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 flex items-center justify-between sticky top-14 z-30">
         <div class="truncate pr-2">
@@ -194,7 +170,7 @@
           <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5">
             <span id="examUnitLabel" class="truncate">Đơn vị: ...</span>
             <span id="examWarningBadge" class="hidden px-2 py-0.2 rounded bg-amber-100 text-amber-800 font-extrabold text-[10px]">
-              <i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo: 1/2
+              <i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo: 1/4
             </span>
           </div>
         </div>
@@ -223,7 +199,6 @@
             </button>
           </div>
         </div>
-
         <div class="p-4 sm:p-6 space-y-4">
           <div id="qCriticalNoteBox" class="hidden p-3.5 rounded-xl bg-red-50 border-l-4 border-red-600 text-red-900 text-xs space-y-1 shadow-sm">
             <div class="font-extrabold uppercase flex items-center gap-1.5 text-red-700">
@@ -234,19 +209,15 @@
               Câu hỏi bắt buộc phải trả lời <b>ĐÚNG</b>. Nếu trả lời <b>SAI</b>, bài thi sẽ bị tính <b>KHÔNG ĐẠT</b> dù các câu khác đều đúng!
             </p>
           </div>
-
           <div id="qAdminSecretHintBanner" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 text-xs font-bold flex items-center gap-2">
             <i class="fa-solid fa-lightbulb text-amber-500 text-sm"></i>
             <span id="qAdminSecretHintText">Gợi ý từ Chỉ huy: ...</span>
           </div>
-
           <h3 id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></h3>
-
           <div id="qVisualContainer" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center">
             <div id="qVisualContent" class="max-w-full flex items-center justify-center overflow-x-auto py-1"></div>
             <span id="qVisualCaption" class="text-[11px] text-slate-500 mt-2 font-medium text-center">Hình minh họa theo Bộ 600 câu hỏi sát hạch Cục CSGT</span>
           </div>
-
           <div id="qOptionsList" class="space-y-2.5"></div>
         </div>
       </div>
@@ -265,7 +236,6 @@
       </div>
     </section>
 
-    <!-- 3. MÀN HÌNH KẾT QUẢ -->
     <section id="screenResult" class="hidden max-w-2xl mx-auto space-y-4">
       <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
         <div id="resultHeaderBanner" class="p-5 text-center text-white military-gradient">
@@ -273,7 +243,6 @@
           <h2 id="resultStatusTitle" class="text-xl font-extrabold uppercase">ĐẠT YÊU CẦU SÁT HẠCH</h2>
           <p id="resultSubTitle" class="text-xs opacity-90 mt-1">Chúc mừng đồng chí đã hoàn thành bài kiểm tra</p>
         </div>
-
         <div class="p-5 space-y-4">
           <div id="violationAlertBox" class="hidden p-3.5 rounded-xl bg-red-50 border-2 border-red-500 text-red-800 text-xs font-bold flex items-center space-x-3">
             <i class="fa-solid fa-ban text-2xl text-red-600 shrink-0"></i>
@@ -282,7 +251,6 @@
               <div>Đồng chí đã rời khỏi màn hình làm bài quá quy định. Hệ thống đã tự động khóa bài và báo cáo về máy Chỉ huy.</div>
             </div>
           </div>
-
           <div id="forceEndNoticeBox" class="hidden p-3.5 rounded-xl bg-amber-50 border-2 border-amber-500 text-amber-900 text-xs font-bold flex items-center space-x-3">
             <i class="fa-solid fa-flag-checkered text-2xl text-amber-600 shrink-0"></i>
             <div>
@@ -290,7 +258,6 @@
               <div>Bài thi của đồng chí đã được nộp theo lệnh điều hành của Chỉ huy đơn vị.</div>
             </div>
           </div>
-
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div class="text-[11px] text-slate-500 font-semibold">Số câu đúng</div>
@@ -309,7 +276,6 @@
               <div id="resTimeText" class="text-base font-extrabold text-slate-800 mt-1">00:00</div>
             </div>
           </div>
-
           <div class="flex flex-wrap gap-2 pt-2 no-print">
             <button onclick="toggleReviewAnswers()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider">
               <i class="fa-solid fa-eye mr-1"></i> Xem chi tiết đáp án & hình ảnh
@@ -324,7 +290,6 @@
       <div id="reviewListContainer" class="hidden space-y-3"></div>
     </section>
 
-    <!-- 4. TRUNG TÂM ĐIỀU HÀNH CỦA ADMIN (CHỈ HUY) -->
     <section id="screenAdmin" class="hidden space-y-4">
       <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-xl border border-slate-700 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -384,7 +349,6 @@
         </button>
       </div>
 
-      <!-- TAB 1: Giám sát -->
       <div id="adminTabMonitor" class="space-y-4">
         <div class="bg-white rounded-2xl shadow border border-slate-200 p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -393,7 +357,6 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
                 Quân nhân đang làm bài
               </h3>
-              
             </div>
             <div class="flex items-center gap-1.5">
               <button onclick="clearAllLiveParticipants()" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-xs font-bold text-red-700 transition">
@@ -413,7 +376,6 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-extrabold uppercase text-slate-700">Bảng tổng hợp kết quả & Cấp quyền thi lại</h3>
-             
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <input type="text" id="adminSearchUser" oninput="renderAdminDashboard()" placeholder="Tìm tên hoặc đơn vị..." class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
@@ -431,7 +393,6 @@
               <button onclick="clearAllHistory()" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">Xóa lịch sử</button>
             </div>
           </div>
-
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
@@ -449,14 +410,11 @@
         </div>
       </div>
 
-      <!-- TAB 2: Cấu hình Kho ảnh & Cloud -->
       <div id="adminTabCloud" class="hidden space-y-4">
         <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
           <div class="font-extrabold uppercase flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-blue-600"></i> Hướng dẫn đồng bộ từ điện thoại chiến sĩ về máy Chỉ huy:</div>
           <p>Nhập <b>Firebase Database URL</b> bên dưới rồi bấm <b>Lưu Cấu Hình</b>. Sau đó bấm nút <b>"Copy Link Gửi Quân Nhân"</b> trên thanh công cụ để gửi link (hoặc tạo mã QR) cho bộ đội vào thi. Mọi điện thoại mở link đó sẽ tự động truyền bài thi trực tiếp về máy Chỉ huy!</p>
-          
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-white rounded-2xl shadow border border-slate-200 p-4 space-y-3">
             <h4 class="text-xs font-extrabold uppercase text-green-800 flex items-center gap-1.5">
@@ -475,7 +433,6 @@
               <input type="url" id="cfgFirebaseUrl" placeholder="https://ten-project-default-rtdb.firebaseio.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
             </div>
           </div>
-
           <div class="bg-white rounded-2xl shadow border border-slate-200 p-4 space-y-3">
             <h4 class="text-xs font-extrabold uppercase text-blue-800 flex items-center gap-1.5">
               <i class="fa-solid fa-table text-emerald-600"></i> 2. Webhook Google Sheets / Make.com / Zalo & Mật mã
@@ -500,7 +457,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: Ngân hàng câu hỏi -->
       <div id="adminTabBank" class="hidden space-y-4">
         <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -518,7 +474,6 @@
             <button onclick="resetTo600DefaultBank()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">Khôi phục gốc</button>
           </div>
         </div>
-
         <div class="bg-white rounded-2xl shadow border border-slate-200 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs font-extrabold uppercase text-slate-700">Tra cứu Ngân hàng (<span id="adminBankTotalText">600</span> câu)</h4>
@@ -544,27 +499,24 @@
         </div>
       </div>
     </section>
-  <!-- MODAL XEM LẠI BÀI THI CỦA QUÂN NHÂN (DÀNH CHO ADMIN) -->
-  <div id="adminViewExamModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Xem lại bài thi</span>
-          <h3 id="adminViewExamModalTitle" class="text-sm font-extrabold uppercase text-slate-900 mt-1">Chi tiết bài thi: ...</h3>
+
+    <div id="adminViewExamModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Xem lại bài thi</span>
+            <h3 id="adminViewExamModalTitle" class="text-sm font-extrabold uppercase text-slate-900 mt-1">Chi tiết bài thi: ...</h3>
+          </div>
+          <button onclick="closeAdminViewExamModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <button onclick="closeAdminViewExamModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="overflow-y-auto pr-1 flex-1 space-y-3" id="adminViewExamContent">
-        <!-- Nội dung câu hỏi và đáp án sẽ được render ở đây -->
-      </div>
-      <div class="border-t border-slate-200 pt-3 flex justify-end">
-        <button type="button" onclick="closeAdminViewExamModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase">Đóng</button>
+        <div class="overflow-y-auto pr-1 flex-1 space-y-3" id="adminViewExamContent"></div>
+        <div class="border-t border-slate-200 pt-3 flex justify-end">
+          <button type="button" onclick="closeAdminViewExamModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase">Đóng</button>
+        </div>
       </div>
     </div>
-  </div>
   </main>
 
-  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH DƯỚI ĐÁY -->
   <nav id="mobileExamNav" class="hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-2xl z-40 px-3 py-2.5">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <button onclick="prevQuestion()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase flex items-center justify-center gap-1">
@@ -579,15 +531,15 @@
     </div>
   </nav>
 
-  <!-- MODAL CẢNH CÁO VI PHẠM LẦN 1 -->
+  <!-- FIX #1: Anti-cheat modal - dynamic warning count (X/4) -->
   <div id="antiCheatWarningModal" class="hidden fixed inset-0 bg-red-950/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-red-600 space-y-4 text-center">
       <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center text-2xl animate-bounce">
         <i class="fa-solid fa-triangle-exclamation"></i>
       </div>
-      <h3 class="text-base font-extrabold uppercase text-red-700">CẢNH CÁO VI PHẠM QUY CHẾ (LẦN 1/2)</h3>
+      <h3 class="text-base font-extrabold uppercase text-red-700">CẢNH CÁO VI PHẠM QUY CHẾ (LẦN <span id="antiCheatWarningCount">1</span>/4)</h3>
       <p class="text-xs text-slate-700 leading-relaxed">
-        Hệ thống phát hiện đồng chí vừa thoát khỏi màn hình thi hoặc chuyển ứng dụng. Nếu tái phạm thêm <b>01 lần nữa</b>, hệ thống sẽ <b>TỰ ĐỘNG THU BÀI NGAY LẬP TỨC</b>!
+        Hệ thống phát hiện đồng chí vừa thoát khỏi màn hình thi hoặc chuyển ứng dụng quá 5 giây. Nếu tái phạm thêm <b id="antiCheatWarningRemaining">03</b> lần nữa, hệ thống sẽ <b>TỰ ĐỘNG THU BÀI NGAY LẬP TỨC</b>!
       </p>
       <button onclick="acknowledgeAntiCheatWarning()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider">
         Tôi đã hiểu & Quay lại làm bài
@@ -595,13 +547,11 @@
     </div>
   </div>
 
-  <!-- MODAL HOÀN THÀNH BÀI THI -->
   <div id="examCompleteModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-emerald-500 space-y-4 text-center">
       <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-2xl">
         <i class="fa-solid fa-check"></i>
       </div>
- 
       <h3 class="text-base font-extrabold uppercase text-emerald-700">Đã Hoàn Thành Tất Cả Câu Hỏi</h3>
       <p class="text-xs text-slate-700 leading-relaxed">
         Đồng chí đã trả lời đủ <b id="examCompleteCount">25/25</b> câu hỏi. Đồng chí muốn nộp bài luôn hay dò lại các câu đã làm?
@@ -616,7 +566,7 @@
       </div>
     </div>
   </div>
-<!-- MODAL CẢNH BÁO BÀI THI BỊ GIÁN ĐOẠN (Sau khi reload/F5) -->
+
   <div id="examInterruptedModal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-500 space-y-4 text-center">
       <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-2xl animate-pulse">
@@ -640,10 +590,9 @@
       </div>
     </div>
   </div>
-  <!-- LỚP NỀN MỜ CHO MENU TÁC VỤ NGẦM TRÊN ĐIỆN THOẠI -->
+
   <div id="adminContextBackdrop" onclick="hideAdminParticipantContextMenu()" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-40 sm:hidden"></div>
 
-  <!-- MENU TÁC VỤ ẨN CỦA ADMIN -->
   <div id="adminHiddenContextMenu" class="hidden fixed z-50 bg-slate-900/95 text-white rounded-2xl shadow-2xl border border-slate-700 py-2 w-[92vw] max-w-sm text-xs backdrop-blur-md select-none">
     <div class="px-4 py-2.5 border-b border-slate-700/80 bg-slate-950/60 rounded-t-2xl">
       <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center justify-between">
@@ -680,14 +629,10 @@
         <span><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Đặc cách ĐẠT chuẩn ngay lập tức</span>
         <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300">AUTO</span>
       </button>
-
-      <!-- TÁC VỤ MỚI: KẾT THÚC TỨC THỜI & CHO ĐIỂM -->
       <button type="button" onclick="execAdminHiddenAction('force_end_exam')" class="w-full px-4 py-3 text-left hover:bg-amber-950/50 active:bg-amber-950/50 flex items-center justify-between text-amber-300 font-bold transition">
         <span><i class="fa-solid fa-flag-checkered text-amber-400 mr-2"></i>Kết thúc bài thi & cho điểm ngay</span>
         <span class="text-[10px] px-2 py-0.5 rounded bg-amber-900/60 text-amber-300">CLOUD</span>
       </button>
-
-      <!-- CHẤM DỨT TỨC THỜI (FORCE SUBMIT) -->
       <button type="button" onclick="execAdminHiddenAction('remove_live')" id="ctxBtnRemoveLive" class="w-full px-4 py-3 text-left hover:bg-red-950/60 active:bg-red-950/60 flex items-center justify-between text-red-400 font-bold transition">
         <span><i class="fa-solid fa-power-off mr-2"></i>Chấm dứt bài thi ngay lập tức (Nộp bài)</span>
         <span class="text-[10px] px-2 py-0.5 rounded bg-red-900/60 text-red-300">CLOUD</span>
@@ -695,7 +640,6 @@
     </div>
   </div>
 
-  <!-- MODAL NHẬP MÃ PIN CHỈ HUY -->
   <div id="adminPinModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -721,7 +665,6 @@
     </div>
   </div>
 
-  <!-- MODAL CHẤM ĐIỂM & SỬA ĐÁP ÁN CÁ NHÂN -->
   <div id="customScoreModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
@@ -731,7 +674,6 @@
         </div>
         <button onclick="closeCustomScoreModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
-
       <div class="space-y-3 overflow-y-auto pr-1 flex-1">
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
           <label class="block text-xs font-extrabold uppercase text-slate-700">1. Đặt nhanh tổng số câu đúng mong muốn:</label>
@@ -744,7 +686,6 @@
           </div>
           <p class="text-[11px] text-slate-500">Hệ thống tự động sửa đáp án (ưu tiên đúng câu điểm liệt trước) để khớp với số câu đúng chỉ định.</p>
         </div>
-
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-extrabold uppercase text-slate-700">2. Hoặc chạm từng câu để đổi Đúng/Sai:</label>
@@ -753,7 +694,6 @@
           <div id="customScoreQuestionGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 pt-1"></div>
         </div>
       </div>
-
       <div class="border-t border-slate-200 pt-3 flex justify-end gap-2">
         <button type="button" onclick="closeCustomScoreModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase">Đóng</button>
         <button type="button" onclick="saveCustomScoreChanges()" class="px-5 py-2.5 rounded-xl military-gradient text-white font-extrabold text-xs uppercase shadow">
@@ -763,7 +703,6 @@
     </div>
   </div>
 
-  <!-- MODAL KẾT THÚC BÀI THI & CHO ĐIỂM TỨC THỜI -->
   <div id="forceEndModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-400 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
@@ -773,16 +712,12 @@
         </div>
         <button onclick="closeForceEndModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
-
       <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs space-y-1">
         <div class="font-bold text-amber-900">
           <i class="fa-solid fa-user mr-1"></i>Thí sinh: <span id="forceEndTargetName">...</span>
         </div>
-        <p class="text-amber-800">
-          Hệ thống sẽ gửi lệnh tới thiết bị thí sinh, tự động điền đáp án khớp với số câu đúng được chỉ định, sau đó <b>nộp bài ngay lập tức</b>.
-        </p>
+        <p class="text-amber-800">Hệ thống sẽ gửi lệnh tới thiết bị thí sinh, tự động điền đáp án khớp với số câu đúng được chỉ định, sau đó <b>nộp bài ngay lập tức</b>.</p>
       </div>
-
       <div>
         <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1.5">Số câu đúng mong muốn:</label>
         <div class="flex items-center gap-2">
@@ -792,12 +727,10 @@
         </div>
         <p class="text-[11px] text-slate-500 mt-1">Hệ thống sẽ ưu tiên đúng các câu điểm liệt trước, sau đó điền đúng các câu khác để đạt đúng số câu yêu cầu.</p>
       </div>
-
       <div class="bg-red-50 border border-red-200 rounded-xl p-2.5 text-[11px] text-red-800">
         <i class="fa-solid fa-triangle-exclamation mr-1"></i>
         <b>Lưu ý:</b> Chức năng này cần kết nối Firebase. Lệnh sẽ được gửi tới thiết bị thí sinh trong vòng vài giây.
       </div>
-
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="closeForceEndModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase">Hủy</button>
         <button type="button" onclick="confirmForceEndExam()" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs uppercase shadow">
@@ -807,35 +740,22 @@
     </div>
   </div>
 
-  <!-- LOGIC ĐIỀU KHIỂN TOÀN HỆ THỐNG -->
   <script>
-    // =========================================================================
-    // NẾU ĐỒNG CHÍ CÓ LINK FIREBASE, DÁN VÀO GIỮA DẤU NHÁY ĐƠN DƯỚI ĐÂY
-    // =========================================================================
     const DEFAULT_FIREBASE_URL = 'https://tracnghiem-7f8c4-default-rtdb.firebaseio.com';
 
     const MOTO_250_ORDERED_IDS = [
-      // 1. Quy định chung và quy tắc giao thông (100 câu)
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 19, 20, 21, 22, 24, 26, 27,
       28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48,
       49, 51, 52, 53, 54, 56, 57, 59, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
       75, 76, 77, 80, 81, 87, 88, 90, 91, 92, 93, 94, 96, 97, 98, 99, 100, 102, 103, 107,
       109, 110, 111, 119, 123, 124, 125, 126, 137, 138, 140, 141, 142, 145, 146, 151, 155, 163, 167, 178,
-
-      // 2. Văn hóa giao thông, đạo đức người lái xe (10 câu)
       182, 185, 187, 189, 191, 192, 193, 194, 195, 200,
-
-      // 3. Kỹ thuật lái xe (15 câu)
       206, 215, 219, 232, 233, 240, 241, 242, 254, 255, 257, 258, 259, 260, 261,
-
-      // 4. Báo hiệu đường bộ (90 câu)
       303, 304, 305, 306, 307, 313, 314, 315, 317, 318, 322, 323, 324, 325, 326, 329, 330, 335, 345, 346,
       347, 348, 349, 350, 351, 354, 360, 362, 364, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376,
       377, 380, 381, 382, 386, 387, 389, 390, 391, 393, 394, 395, 397, 398, 400, 401, 411, 412, 413, 415,
       419, 422, 427, 430, 431, 432, 433, 434, 435, 437, 438, 439, 440, 441, 442, 445, 450, 451, 452, 454,
       455, 457, 458, 459, 460, 461, 474, 475, 476, 478,
-
-      // 5. Giải thế sa hình và kỹ năng xử lý tình huống (35 câu)
       486, 487, 490, 492, 495, 499, 500, 503, 504, 505, 507, 508, 509, 517, 520, 525, 527, 528, 529, 538,
       539, 540, 543, 548, 553, 556, 559, 560, 562, 565, 567, 568, 583, 592, 600
     ];
@@ -856,15 +776,11 @@
           'Đề thi gồm <b>25 câu hỏi</b> trích từ Ngân hàng 250 câu Mô tô (Thời gian: <b>19 phút</b>).',
           'Đạt yêu cầu từ <b>21/25 câu trở lên</b> (Hạng A1) hoặc <b>23/25 câu</b> (Hạng A) và <b>KHÔNG SAI câu điểm liệt</b>.',
           'Khi hết thời gian làm bài, hệ thống <b>tự động thu bài và chấm điểm</b> ngay lập tức.',
-          'Rời màn hình quá <b>02 lần</b> sẽ bị khóa bài tự động và báo cáo về máy Chỉ huy.'
+          'Rời màn hình quá <b>04 lần</b> (mỗi lần rời > 5 giây) sẽ bị khóa bài tự động và báo cáo về máy Chỉ huy.'
         ],
         structure: [
-          { range: [1, 180], count: 9 },   // Quy định chung: 9 câu
-          { range: [181, 205], count: 1 }, // Văn hóa: 1 câu
-          { range: [206, 263], count: 1 }, // Kỹ thuật: 1 câu
-          // Lược bỏ Chương IV (264-300) vì xe Mô tô không thi lý thuyết cấu tạo
-          { range: [301, 485], count: 8 }, // Báo hiệu: 8 câu
-          { range: [486, 600], count: 6 }  // Sa hình: 6 câu
+          { range: [1, 180], count: 9 }, { range: [181, 205], count: 1 }, { range: [206, 263], count: 1 },
+          { range: [301, 485], count: 8 }, { range: [486, 600], count: 6 }
         ]
       },
       oto: {
@@ -874,7 +790,7 @@
           'Đề thi gồm <b>30 câu hỏi</b> trích từ Ngân hàng 600 câu Ô tô (Thời gian: <b>20 phút</b>).',
           'Đạt yêu cầu từ <b>27/30 câu trở lên</b> và <b>BẮT BUỘC đúng câu hỏi điểm liệt</b>.',
           'Khi hết thời gian làm bài, hệ thống <b>tự động nộp bài</b> tránh treo phiên thi.',
-          'Cấm thoát màn hình, chuyển tab hoặc chụp màn hình trong suốt quá trình làm bài.'
+          'Rời màn hình quá <b>04 lần</b> (mỗi lần rời > 5 giây) sẽ bị khóa bài tự động và báo cáo về máy Chỉ huy.'
         ],
         structure: [
           { range: [1, 180], count: 9 }, { range: [181, 205], count: 1 }, { range: [206, 263], count: 1 },
@@ -922,7 +838,12 @@
     let touchPressTimer = null;
     let ctxMenuJustOpened = false;
 
-    // ============ TIỆN ÍCH AN TOÀN ============
+    // FIX #1 & #3: Biến toàn cục cho blur detection
+    let blurStartTime = 0;
+    let isUnloading = false;
+    let blurPendingTimer = null;
+    let lastBlurProcessedAt = 0;
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
@@ -931,7 +852,7 @@
     function escapeAttr(str) {
       if (str === null || str === undefined) return '';
       return String(str)
-        .replace(/&/g, '&amp;')   // ← PHẢI ĐỨNG ĐẦU TIÊN: chặn decode entity &#39; → '
+        .replace(/&/g, '&amp;')
         .replace(/\\/g, '\\\\')
         .replace(/'/g, "\\'")
         .replace(/"/g, '&quot;')
@@ -941,25 +862,15 @@
         .replace(/>/g, '\\x3e');
     }
 
-    function safeId(str) {
-      return String(str || '').replace(/[^a-zA-Z0-9_-]/g, '_');
-    }
+    function safeId(str) { return String(str || '').replace(/[^a-zA-Z0-9_-]/g, '_'); }
+    function toNum(v) { if (v === null || v === undefined) return NaN; const n = Number(v); return isNaN(n) ? NaN : n; }
 
-    function toNum(v) {
-      if (v === null || v === undefined) return NaN;
-      const n = Number(v);
-      return isNaN(n) ? NaN : n;
-    }
-    // Hàm fetch có timeout để tránh treo UI khi mạng chập chờn
     async function fetchWithTimeout(resource, options = {}) {
       const { timeout = 8000 } = options;
       const controller = new AbortController();
       const id = setTimeout(() => controller.abort(), timeout);
       try {
-        const response = await fetch(resource, {
-          ...options,
-          signal: controller.signal
-        });
+        const response = await fetch(resource, { ...options, signal: controller.signal });
         clearTimeout(id);
         return response;
       } catch (error) {
@@ -968,20 +879,16 @@
       }
     }
 
-    // ============ LOCALSTORAGE AN TOÀN ============
     function getLocalList(key, defaultVal = []) {
       try {
         const raw = localStorage.getItem(key);
         if (raw === null || raw === undefined || raw === '') return defaultVal;
         const parsed = JSON.parse(raw);
         return parsed === null || parsed === undefined ? defaultVal : parsed;
-      } catch (e) {
-        console.warn('getLocalList lỗi cho key', key, e);
-        return defaultVal;
-      }
+      } catch (e) { console.warn('getLocalList lỗi cho key', key, e); return defaultVal; }
     }
 
-       function _showAppToast(msg, type = 'error') {
+    function _showAppToast(msg, type = 'error') {
       try {
         const colors = { error: 'bg-red-600', warn: 'bg-amber-500', info: 'bg-blue-600' };
         const el = document.createElement('div');
@@ -994,12 +901,9 @@
     }
 
     function setLocalList(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-        return true;
-      } catch (e) {
+      try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+      catch (e) {
         console.error('setLocalList lỗi cho key', key, e);
-        // Chỉ cảnh báo 1 lần / 60s để tránh spam giữa bài thi
         const now = Date.now();
         if (!window._lastQuotaAlertAt || now - window._lastQuotaAlertAt > 60000) {
           window._lastQuotaAlertAt = now;
@@ -1028,17 +932,9 @@
       try {
         const params = new URLSearchParams(window.location.search);
         let changed = false;
-        if (params.get('fb')) {
-          appSettings.firebaseUrl = decodeURIComponent(params.get('fb'));
-          changed = true;
-        }
-        if (params.get('room')) {
-          appSettings.roomCode = params.get('room').toUpperCase();
-          changed = true;
-        }
-        if (changed) {
-          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
-        }
+        if (params.get('fb')) { appSettings.firebaseUrl = decodeURIComponent(params.get('fb')); changed = true; }
+        if (params.get('room')) { appSettings.roomCode = params.get('room').toUpperCase(); changed = true; }
+        if (changed) localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
       } catch (e) {}
     }
 
@@ -1049,14 +945,7 @@
         const seenIds = new Set(currentResults.map(r => r && r.id).filter(Boolean));
         LEGACY_RESULT_KEYS.forEach(k => {
           const oldList = getLocalList(k, []);
-          if (Array.isArray(oldList)) {
-            oldList.forEach(item => {
-              if (item && item.id && !seenIds.has(item.id)) {
-                currentResults.push(item);
-                seenIds.add(item.id);
-              }
-            });
-          }
+          if (Array.isArray(oldList)) oldList.forEach(item => { if (item && item.id && !seenIds.has(item.id)) { currentResults.push(item); seenIds.add(item.id); } });
         });
         setLocalList(STORAGE_KEYS.RESULTS, currentResults);
 
@@ -1065,14 +954,7 @@
         const seenLiveIds = new Set(currentLive.map(r => r && r.id).filter(Boolean));
         LEGACY_LIVE_KEYS.forEach(k => {
           const oldLive = getLocalList(k, []);
-          if (Array.isArray(oldLive)) {
-            oldLive.forEach(item => {
-              if (item && item.id && !seenLiveIds.has(item.id)) {
-                currentLive.push(item);
-                seenLiveIds.add(item.id);
-              }
-            });
-          }
+          if (Array.isArray(oldLive)) oldLive.forEach(item => { if (item && item.id && !seenLiveIds.has(item.id)) { currentLive.push(item); seenLiveIds.add(item.id); } });
         });
         setLocalList(STORAGE_KEYS.LIVE, currentLive);
       } catch (e) { console.warn('migrateLegacyStorage', e); }
@@ -1085,19 +967,17 @@
           const parsed = JSON.parse(raw);
           appSettings = { ...appSettings, ...parsed };
         }
-        if (!appSettings.firebaseUrl && DEFAULT_FIREBASE_URL) {
-          appSettings.firebaseUrl = DEFAULT_FIREBASE_URL;
-        }
+        if (!appSettings.firebaseUrl && DEFAULT_FIREBASE_URL) appSettings.firebaseUrl = DEFAULT_FIREBASE_URL;
       } catch (e) {}
       parseUrlParamsConfig();
       migrateLegacyStorage();
       updateHeaderBadges();
     }
 
-      function saveSettings() {
+    function saveSettings() {
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
-      _cachedFbBase = null;       // ← THÊM
-      _cachedFbBaseSig = '';      // ← THÊM
+      _cachedFbBase = null;
+      _cachedFbBaseSig = '';
       updateHeaderBadges();
       pushCloudNode('settings', {
         gateOpen: appSettings.gateOpen,
@@ -1112,16 +992,14 @@
       if (appSettings.roomCode) params.set('room', appSettings.roomCode);
       if (appSettings.firebaseUrl) params.set('fb', appSettings.firebaseUrl);
       const fullLink = params.toString() ? `${baseUrl}?${params.toString()}` : baseUrl;
-
       navigator.clipboard.writeText(fullLink).then(() => {
         alert(`Đã copy Link thi kèm cấu hình Phòng (${appSettings.roomCode}):\n\n${fullLink}\n\nĐồng chí hãy gửi link này qua Zalo nhóm hoặc tạo mã QR cho quân nhân quét vào thi!`);
-      }).catch(() => {
-        prompt('Copy đường link dưới đây gửi cho quân nhân dự thi:', fullLink);
-      });
+      }).catch(() => { prompt('Copy đường link dưới đây gửi cho quân nhân dự thi:', fullLink); });
     }
 
-    function makeUserKey(name, unit, vehicleType) {
-      const raw = `${(name || '').trim().toLowerCase()}|${(unit || '').trim().toLowerCase()}|${vehicleType || 'moto'}|s${appSettings.sessionNumber}`;
+    // FIX #5: Thêm role vào userKey để tránh trùng tên
+    function makeUserKey(name, unit, vehicleType, role) {
+      const raw = `${(name || '').trim().toLowerCase()}|${(unit || '').trim().toLowerCase()}|${(role || '').trim().toLowerCase()}|${vehicleType || 'moto'}|s${appSettings.sessionNumber}`;
       let hash = 0;
       for (let i = 0; i < raw.length; i++) {
         hash = ((hash << 5) - hash) + raw.charCodeAt(i);
@@ -1140,10 +1018,7 @@
       }
       return _overrideCache[userKey] || DEFAULT;
     }
-    function invalidateOverrideCache() {
-      _overrideCache = null;
-      _overrideCacheAt = 0;
-    }
+    function invalidateOverrideCache() { _overrideCache = null; _overrideCacheAt = 0; }
 
     function saveUserOverride(userKey, overrideObj) {
       invalidateOverrideCache();
@@ -1159,7 +1034,6 @@
       const badge = document.getElementById('examStatusBadge');
       const btnGate = document.getElementById('btnToggleGate');
       const cloudInd = document.getElementById('cloudStatusIndicator');
-
       const roomEl = document.getElementById('roomCodeLabel');
       const sessEl = document.getElementById('sessionCodeLabel');
       const bankEl = document.getElementById('totalBankCountLabel');
@@ -1216,49 +1090,31 @@
         btnText.textContent = 'Bắt Đầu Làm Bài Sát Hạch Ô Tô (30 Câu)';
         document.getElementById('ruleBoxTitle').textContent = 'Quy chế sát hạch Ô tô (Hạng B, C1, C) & Chống gian lận:';
       }
-
       document.getElementById('ruleBoxList').innerHTML = cfg.rules.map(r => `<li>${r}</li>`).join('');
       const sel = document.getElementById('inpExamMode');
       let html = `<option value="random">Đề ngẫu nhiên chuẩn Bộ CA (${cfg.totalQuestions} câu)</option>`;
       const maxSet = currentVehicleType === 'moto' ? 10 : 20;
-      for (let i = 1; i <= maxSet; i++) {
-        html += `<option value="set_${i}">Bộ đề cố định số ${i} (${cfg.totalQuestions} câu)</option>`;
-      }
+      for (let i = 1; i <= maxSet; i++) html += `<option value="set_${i}">Bộ đề cố định số ${i} (${cfg.totalQuestions} câu)</option>`;
       sel.innerHTML = html;
     }
 
     const _poolCache = { moto: null, oto: null };
     function getPoolForVehicle(vehicleType) {
       if (_poolCache[vehicleType]) return _poolCache[vehicleType];
-      
       if (vehicleType === 'moto') {
         if (typeof MOTO_QUESTIONS !== 'undefined' && Array.isArray(MOTO_QUESTIONS) && MOTO_QUESTIONS.length > 0) {
           _poolCache.moto = MOTO_QUESTIONS;
         } else {
           const motoCriticalIds = new Set([19, 20, 21, 22, 24, 26, 27, 28, 30, 32, 34, 35, 47, 48, 52, 53, 206, 215, 254, 260]);
-          _poolCache.moto = QUESTION_BANK
-            .filter(q => MOTO_250_IDS.has(Number(q.id)))
-            .map(q => ({ ...q, critical: motoCriticalIds.has(Number(q.id)) }));
+          _poolCache.moto = QUESTION_BANK.filter(q => MOTO_250_IDS.has(Number(q.id))).map(q => ({ ...q, critical: motoCriticalIds.has(Number(q.id)) }));
         }
       } else {
         _poolCache.oto = QUESTION_BANK.slice();
       }
-      
       return _poolCache[vehicleType];
     }
-    function clearPoolCache() {
-      _poolCache.moto = null;
-      _poolCache.oto = null;
-    }
+    function clearPoolCache() { _poolCache.moto = null; _poolCache.oto = null; }
 
-       // ================================================================
-    // BỘ SHUFFLE THEO CHUẨN BỘ CÔNG AN
-    // - mulberry32: PRNG có seed → deterministic cho bộ đề cố định
-    // - secureShuffle: Fisher-Yates chuẩn với RNG injectable
-    // - generateRandomSeed: seed ngẫu nhiên thật từ crypto
-    // ================================================================
-
-    // PRNG mulberry32 — nhanh, phân phối tốt, deterministic với seed
     function mulberry32(seed) {
       let s = seed >>> 0;
       return function() {
@@ -1269,7 +1125,6 @@
       };
     }
 
-    // Fisher-Yates chuẩn — nhận RNG function (0 <= rng() < 1)
     function secureShuffle(arr, rng) {
       const a = arr.slice();
       const random = rng || Math.random;
@@ -1280,194 +1135,100 @@
       return a;
     }
 
-    // Seed ngẫu nhiên thật từ crypto — dùng cho đề random
     function generateRandomSeed() {
-      try {
-        const buf = new Uint32Array(1);
-        crypto.getRandomValues(buf);
-        return buf[0] >>> 0;
-      } catch (e) {
-        // Fallback nếu crypto không khả dụng
-        return (Date.now() ^ (Math.random() * 0xFFFFFFFF)) >>> 0;
-      }
+      try { const buf = new Uint32Array(1); crypto.getRandomValues(buf); return buf[0] >>> 0; }
+      catch (e) { return (Date.now() ^ (Math.random() * 0xFFFFFFFF)) >>> 0; }
     }
-
-       // ================================================================
-        // ================================================================
-    // CHỌN ĐỀ THEO CHUẨN BỘ CÔNG AN — 3 LỚP
-    // 1. buildExamQuestionsWithSeed: core, nhận seed trực tiếp, deterministic
-    // 2. buildExamQuestions: wrapper, tự sinh seed (cho người dùng)
-    // 3. reproduceExamQuestions: reproduce đề từ record để audit
-    // ================================================================
 
     function buildExamQuestionsWithSeed(vehicleType, mode, seed) {
       const cfg = VEHICLE_CONFIG[vehicleType];
       const pool = getPoolForVehicle(vehicleType);
       const safeSeed = (seed >>> 0) || 1;
       const rng = mulberry32(safeSeed);
-
       const criticalPool = pool.filter(q => q.critical);
       const chosenIds = new Set();
       const result = [];
-
-      // ---- Bước 1: Chọn 1 câu điểm liệt (bắt buộc) ----
       let critChapterIdx = -1;
       if (criticalPool.length > 0) {
         const shuffledCrit = secureShuffle(criticalPool, rng);
         const crit = shuffledCrit[0];
         result.push(crit);
         chosenIds.add(crit.id);
-        critChapterIdx = cfg.structure.findIndex(p =>
-          crit.id >= p.range[0] && crit.id <= p.range[1]
-        );
+        critChapterIdx = cfg.structure.findIndex(p => crit.id >= p.range[0] && crit.id <= p.range[1]);
       }
-
-      // ---- Bước 2: Phân bố câu theo chương ----
       cfg.structure.forEach((part, idx) => {
-        const countNeeded = (idx === critChapterIdx)
-          ? Math.max(0, part.count - 1)
-          : part.count;
+        const countNeeded = (idx === critChapterIdx) ? Math.max(0, part.count - 1) : part.count;
         if (countNeeded === 0) return;
-
-        const subPool = pool.filter(q =>
-          !q.critical &&
-          !chosenIds.has(q.id) &&
-          q.id >= part.range[0] &&
-          q.id <= part.range[1]
-        );
+        const subPool = pool.filter(q => !q.critical && !chosenIds.has(q.id) && q.id >= part.range[0] && q.id <= part.range[1]);
         const shuffled = secureShuffle(subPool, rng);
-        shuffled.slice(0, countNeeded).forEach(q => {
-          result.push(q);
-          chosenIds.add(q.id);
-        });
+        shuffled.slice(0, countNeeded).forEach(q => { result.push(q); chosenIds.add(q.id); });
       });
-
-      // ---- Bước 3: Fallback nếu thiếu câu ----
       if (result.length < cfg.totalQuestions) {
         const remain = pool.filter(q => !q.critical && !chosenIds.has(q.id));
         const shuffledRemain = secureShuffle(remain, rng);
         for (const q of shuffledRemain) {
           if (result.length >= cfg.totalQuestions) break;
-          result.push(q);
-          chosenIds.add(q.id);
+          result.push(q); chosenIds.add(q.id);
         }
       }
-
-      // ---- Bước 4: Cắt đúng số câu + XÁO TRỘN TOÀN BỘ ----
       const sliced = result.slice(0, cfg.totalQuestions);
       const finalQuestions = secureShuffle(sliced, rng);
-
-      // ---- Bước 5: Gắn metadata để audit ----
       finalQuestions.__seed = safeSeed;
       finalQuestions.__mode = mode;
       finalQuestions.__vehicleType = vehicleType;
       finalQuestions.__generatedAt = Date.now();
       finalQuestions.__poolSize = pool.length;
-
       return finalQuestions;
     }
 
     function buildExamQuestions(vehicleType, mode) {
       const isFixedSet = mode && mode.startsWith('set_');
       let seed;
-      if (isFixedSet) {
-        const setNum = parseInt(mode.replace('set_', ''), 10) || 1;
-        seed = (setNum * 9973) >>> 0;
-      } else {
-        seed = generateRandomSeed();
-      }
+      if (isFixedSet) { const setNum = parseInt(mode.replace('set_', ''), 10) || 1; seed = (setNum * 9973) >>> 0; }
+      else { seed = generateRandomSeed(); }
       return buildExamQuestionsWithSeed(vehicleType, mode, seed);
     }
 
-    // Reproduce đề từ seed đã lưu trong record — dùng cho audit
-    function reproduceExamQuestions(vehicleType, modeMeta, seed) {
-      return buildExamQuestionsWithSeed(vehicleType, modeMeta, seed);
-    }
+    function reproduceExamQuestions(vehicleType, modeMeta, seed) { return buildExamQuestionsWithSeed(vehicleType, modeMeta, seed); }
 
-    // So sánh 2 đề (dùng cho audit)
     function compareExamQuestions(originalQuestions, reproducedQuestions) {
-      if (!Array.isArray(originalQuestions) || !Array.isArray(reproducedQuestions)) {
-        return { match: false, reason: 'Dữ liệu không hợp lệ' };
-      }
-      if (originalQuestions.length !== reproducedQuestions.length) {
-        return {
-          match: false,
-          reason: `Độ dài khác nhau: gốc ${originalQuestions.length} câu, reproduce ${reproducedQuestions.length} câu`
-        };
-      }
+      if (!Array.isArray(originalQuestions) || !Array.isArray(reproducedQuestions)) return { match: false, reason: 'Dữ liệu không hợp lệ' };
+      if (originalQuestions.length !== reproducedQuestions.length) return { match: false, reason: `Độ dài khác nhau: gốc ${originalQuestions.length}, reproduce ${reproducedQuestions.length}` };
       const diffs = [];
       for (let i = 0; i < originalQuestions.length; i++) {
-        const o = originalQuestions[i];
-        const r = reproducedQuestions[i];
-        if (Number(o.id) !== Number(r.id)) {
-          diffs.push({
-            index: i + 1,
-            originalId: o.id,
-            reproducedId: r.id
-          });
-        }
+        const o = originalQuestions[i], r = reproducedQuestions[i];
+        if (Number(o.id) !== Number(r.id)) diffs.push({ index: i + 1, originalId: o.id, reproducedId: r.id });
       }
-      if (diffs.length === 0) {
-        return { match: true, reason: 'Đề khớp hoàn toàn với seed' };
-      }
-      return {
-        match: false,
-        reason: `Có ${diffs.length} câu khác nhau giữa đề gốc và đề reproduce`,
-        diffs
-      };
+      if (diffs.length === 0) return { match: true, reason: 'Đề khớp hoàn toàn với seed' };
+      return { match: false, reason: `Có ${diffs.length} câu khác nhau giữa đề gốc và đề reproduce`, diffs };
     }
 
-    // Audit 1 record bài thi
     function auditExamRecord(record) {
-      if (!record || !record.questions || !Array.isArray(record.questions)) {
-        return { valid: false, reason: 'Record không có danh sách câu hỏi' };
-      }
-      if (record.examSeed === undefined || record.examSeed === null) {
-        return {
-          valid: false,
-          reason: 'Record cũ không có examSeed — không thể reproduce',
-          legacy: true
-        };
-      }
+      if (!record || !record.questions || !Array.isArray(record.questions)) return { valid: false, reason: 'Record không có danh sách câu hỏi' };
+      if (record.examSeed === undefined || record.examSeed === null) return { valid: false, reason: 'Record cũ không có examSeed — không thể reproduce', legacy: true };
       const vehicleType = record.vehicleType || 'moto';
       const modeMeta = record.examModeMeta || record.examMode || 'random';
       const reproduced = reproduceExamQuestions(vehicleType, modeMeta, record.examSeed);
       const comparison = compareExamQuestions(record.questions, reproduced);
-      return {
-        valid: comparison.match,
-        reason: comparison.reason,
-        seed: record.examSeed,
-        modeMeta,
-        vehicleType,
-        diffs: comparison.diffs || [],
-        reproduced
-      };
+      return { valid: comparison.match, reason: comparison.reason, seed: record.examSeed, modeMeta, vehicleType, diffs: comparison.diffs || [], reproduced };
     }
 
-       async function handleStartExam(e) {
+    async function handleStartExam(e) {
       e.preventDefault();
       const alertBox = document.getElementById('registerBlockAlert');
       alertBox.classList.add('hidden');
-
       const btnSubmit = document.getElementById('btnStartExamSubmit');
-      const btnText = document.getElementById('btnStartExamText');
       const originalHTML = btnSubmit.innerHTML;
-      
       btnSubmit.disabled = true;
       btnSubmit.classList.add('opacity-60', 'cursor-not-allowed');
       btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang kiểm tra...';
-
       const restoreBtn = () => {
         btnSubmit.disabled = false;
         btnSubmit.classList.remove('opacity-60', 'cursor-not-allowed');
         btnSubmit.innerHTML = originalHTML;
       };
-
       try {
-        // 1. Đồng bộ cổng thi và quyền thi lại từ Cloud (có timeout 8s)
         await syncGateAndRetakeBeforeStart();
-
-        // 2. Kiểm tra điều kiện
         if (QUESTION_BANK.length === 0) {
           alertBox.innerHTML = 'Chưa nạp được <b>questions.js</b>! Hãy đặt <b>questions.js</b> cùng thư mục với <b>index.html</b> hoặc vào Chỉ huy -> Ngân hàng câu hỏi để nạp file.';
           alertBox.classList.remove('hidden');
@@ -1480,40 +1241,32 @@
           restoreBtn();
           return;
         }
-
         const name = document.getElementById('inpName').value.trim();
         const rank = document.getElementById('inpRank').value.trim();
         const role = document.getElementById('inpRole').value.trim();
         const unit = document.getElementById('inpUnit').value.trim();
         const examMode = document.getElementById('inpExamMode').value;
 
-        const userKey = makeUserKey(name, unit, currentVehicleType);
+        // FIX #5: Truyền role vào makeUserKey
+        const userKey = makeUserKey(name, unit, currentVehicleType, role);
         const results = getLocalList(STORAGE_KEYS.RESULTS, []);
         const retakeAllowed = getLocalList(STORAGE_KEYS.RETAKE, {});
-
         const alreadyDone = results.find(r => r && r.userKey === userKey && Number(r.sessionNumber) === Number(appSettings.sessionNumber));
-        
-        // Nếu đã thi và không có quyền thi lại
         if (alreadyDone && !retakeAllowed[userKey]) {
           alertBox.innerHTML = `Đồng chí <b>${escapeHtml(name)}</b> (${escapeHtml(unit)}) đã thi nội dung này ở Đợt #${appSettings.sessionNumber}. Liên hệ Chỉ huy nếu cần cấp quyền thi lại!`;
           alertBox.classList.remove('hidden');
           restoreBtn();
           return;
         }
-        
-        // Nếu có quyền thi lại -> Xóa quyền và cho phép thi
         if (retakeAllowed[userKey]) {
           delete retakeAllowed[userKey];
           setLocalList(STORAGE_KEYS.RETAKE, retakeAllowed);
           deleteCloudNode(`retake/${encodeURIComponent(userKey)}`);
         }
 
-        // 3. Tạo đề thi
         const cfg = VEHICLE_CONFIG[currentVehicleType];
         const questions = buildExamQuestions(currentVehicleType, examMode);
         const now = Date.now();
-
-        // 4. Cấu hình trạng thái bài thi
         const examSeed = questions.__seed || 0;
         const examModeMeta = questions.__mode || examMode;
 
@@ -1531,7 +1284,6 @@
           _autoNextTimer: null, _completionAlertShown: false
         };
 
-        // 5. Chuyển màn hình
         document.getElementById('screenRegister').classList.add('hidden');
         document.getElementById('screenResult').classList.add('hidden');
         document.getElementById('screenAdmin').classList.add('hidden');
@@ -1553,7 +1305,6 @@
         startExamTimers();
         updateLiveParticipantStatus();
         saveExamStateSnapshot();
-
       } catch (err) {
         console.error('Lỗi khi bắt đầu bài thi:', err);
         alertBox.textContent = 'Đã xảy ra lỗi khi bắt đầu bài thi (Mạng không ổn định hoặc lỗi dữ liệu). Vui lòng thử lại!';
@@ -1573,7 +1324,6 @@
         const s = String(remainingSec % 60).padStart(2, '0');
         const timerText = document.getElementById('timerText');
         const timerBox = document.getElementById('timerBox');
-
         if (timerText) timerText.textContent = `${m}:${s}`;
         if (timerBox) {
           timerBox.className = remainingSec <= 60
@@ -1585,29 +1335,31 @@
 
       tick();
       examState.timerInterval = setInterval(tick, 1000);
-     examState.heartbeatInterval = setInterval(async () => {
-  if (examState.active && !examState.submitted) {
-    saveExamStateSnapshot();  // ← THÊM DÒNG NÀY
-    await checkRemoteOverrideForActiveExam();
+
+      // FIX #3: Giảm tải Firebase — heartbeat 15s + jitter ngẫu nhiên 0-5s
+      const heartbeatMs = 15000 + Math.floor(Math.random() * 5000);
+      examState.heartbeatInterval = setInterval(async () => {
+        if (examState.active && !examState.submitted) {
+          saveExamStateSnapshot();
+          await checkRemoteOverrideForActiveExam();
           if (examState._liveDirty) {
             updateLiveParticipantStatus();
             examState._liveDirty = false;
           }
           pullControlSignal();
         }
-      }, 8000);
+      }, heartbeatMs);
     }
 
-        async function pullControlSignal() {
+    async function pullControlSignal() {
       if (!examState.active || examState.submitted) return;
       const base = getFirebaseBase();
       if (!base) return;
       try {
-       const res = await fetchWithTimeout(`${base}/control/${examState.participantId}.json`);
+        const res = await fetchWithTimeout(`${base}/control/${examState.participantId}.json`);
         if (!res.ok) return;
         const signal = await res.json();
         if (!signal || !signal.action) return;
-
         let handled = false;
 
         if (signal.action === 'force_end') {
@@ -1622,13 +1374,15 @@
         } else if (signal.action === 'kick') {
           setTimeout(() => submitExam('kick'), 300);
           handled = true;
+        } else if (signal.action === 'warn_stale') {
+          // FIX #2: Chỉ hiện toast cảnh báo, KHÔNG tự nộp bài
+          _showAppToast('⚠ Mạng của bạn đang chập chờn. Vui lòng kiểm tra WiFi!', 'warn');
+          handled = true;
         }
-        // Có thể thêm nhánh else-if cho action mới trong tương lai
 
-        // Chỉ xóa signal SAU KHI đã xử lý xong
         if (handled) {
-  try { await fetchWithTimeout(`${base}/control/${examState.participantId}.json`, { method: 'DELETE' }); } catch (e) {}
-}else {
+          try { await fetchWithTimeout(`${base}/control/${examState.participantId}.json`, { method: 'DELETE' }); } catch (e) {}
+        } else {
           console.warn('[pullControlSignal] Bỏ qua action chưa hỗ trợ:', signal.action);
         }
       } catch (e) { }
@@ -1637,11 +1391,10 @@
     async function checkRemoteOverrideForActiveExam() {
       if (!examState.active || examState.submitted) return;
       const base = getFirebaseBase();
-
       if (base) {
         try {
-         const ovRes = await fetchWithTimeout(`${base}/overrides/${encodeURIComponent(examState.userKey)}.json`);
-                    if (ovRes.ok) {
+          const ovRes = await fetchWithTimeout(`${base}/overrides/${encodeURIComponent(examState.userKey)}.json`);
+          if (ovRes.ok) {
             const remoteOv = await ovRes.json();
             if (remoteOv && typeof remoteOv === 'object') {
               const map = getLocalList(STORAGE_KEYS.OVERRIDES, {});
@@ -1649,39 +1402,32 @@
               const prevHint = safeMap[examState.userKey]?.showHint;
               safeMap[examState.userKey] = remoteOv;
               setLocalList(STORAGE_KEYS.OVERRIDES, safeMap);
-              // Xóa cache 2s để renderCurrentQuestion đọc override mới ngay
               invalidateOverrideCache();
-              if (prevHint !== remoteOv.showHint) {
-                renderCurrentQuestion();
-              }
+              if (prevHint !== remoteOv.showHint) renderCurrentQuestion();
             }
           }
-
           const liveRes = await fetchWithTimeout(`${base}/live/${examState.participantId}.json`);
           if (liveRes.ok) {
             const remoteLive = await liveRes.json();
-                        if (remoteLive && remoteLive.adminModifiedAt && remoteLive.adminModifiedAt > (examState.lastAdminSyncAt || 0)) {
+            if (remoteLive && remoteLive.adminModifiedAt && remoteLive.adminModifiedAt > (examState.lastAdminSyncAt || 0)) {
               examState.lastAdminSyncAt = remoteLive.adminModifiedAt;
               if (remoteLive.answers && typeof remoteLive.answers === 'object') {
                 examState.answers = { ...remoteLive.answers };
                 renderCurrentQuestion();
                 renderQuestionGrid();
-                // Đánh dấu dirty để heartbeat kế tiếp push ngược lên cloud
-                // tránh việc client ghi đè lên thay đổi của admin
                 examState._liveDirty = true;
                 saveExamStateSnapshot();
               }
             }
           }
         } catch (e) { }
-           } else {
+      } else {
         const myLive = getLocalList(STORAGE_KEYS.LIVE, []).find(x => x && x.id === examState.participantId);
         if (myLive && myLive.adminModifiedAt && myLive.adminModifiedAt > (examState.lastAdminSyncAt || 0)) {
           examState.lastAdminSyncAt = myLive.adminModifiedAt;
           examState.answers = { ...(myLive.answers || {}) };
           renderCurrentQuestion();
           renderQuestionGrid();
-          // Đánh dấu dirty + lưu snapshot y như nhánh Firebase để đồng bộ 2 nhánh
           examState._liveDirty = true;
           saveExamStateSnapshot();
         }
@@ -1692,10 +1438,10 @@
       const base = getFirebaseBase();
       if (!base) return;
       try {
-      const [setRes, retakeRes] = await Promise.all([
-  fetchWithTimeout(`${base}/settings.json`),
-  fetchWithTimeout(`${base}/retake.json`)
-]);
+        const [setRes, retakeRes] = await Promise.all([
+          fetchWithTimeout(`${base}/settings.json`),
+          fetchWithTimeout(`${base}/retake.json`)
+        ]);
         if (setRes.ok) {
           const remoteSettings = await setRes.json();
           if (remoteSettings && typeof remoteSettings === 'object') {
@@ -1749,7 +1495,6 @@
         : `#Câu gốc ${q.id}`;
       document.getElementById('qCategoryBadge').textContent = (q.chapter || '').split(':')[0] || 'Luật GTĐB';
       document.getElementById('navProgressBadge').textContent = `${examState.currentIndex + 1}/${total}`;
-
       document.getElementById('qCriticalBadge').classList.toggle('hidden', !q.critical);
       document.getElementById('qCriticalNoteBox').classList.toggle('hidden', !q.critical);
 
@@ -1772,7 +1517,6 @@
       }
 
       document.getElementById('qText').textContent = q.q;
-
       const visContainer = document.getElementById('qVisualContainer');
       const visContent = document.getElementById('qVisualContent');
       if (q.hasVisual && q.image) {
@@ -1803,18 +1547,12 @@
       document.getElementById('qOptionsList').innerHTML = optionsHtml;
     }
 
-    function clearAutoNextTimer() {
-      if (examState._autoNextTimer) {
-        clearTimeout(examState._autoNextTimer);
-        examState._autoNextTimer = null;
-      }
-    }
+    function clearAutoNextTimer() { if (examState._autoNextTimer) { clearTimeout(examState._autoNextTimer); examState._autoNextTimer = null; } }
 
     function checkExamCompletion() {
       if (!examState.active || examState.submitted) return;
       const total = examState.questions.length;
       const done = Object.keys(examState.answers).length;
-      
       if (done === total && !examState._completionAlertShown) {
         examState._completionAlertShown = true;
         const countEl = document.getElementById('examCompleteCount');
@@ -1824,15 +1562,12 @@
       }
     }
 
-    function closeExamCompleteModal() {
-      const modal = document.getElementById('examCompleteModal');
-      if (modal) modal.classList.add('hidden');
-    }
-    // ============ XỬ LÝ BÀI THI BỊ GIÁN ĐOẠN (Mobile reload/F5) ============
+    function closeExamCompleteModal() { document.getElementById('examCompleteModal').classList.add('hidden'); }
+
     function saveExamStateSnapshot() {
       if (!examState.active || examState.submitted) return;
       try {
-               const snapshot = {
+        const snapshot = {
           participantId: examState.participantId, userKey: examState.userKey, user: examState.user,
           vehicleType: examState.vehicleType, examMode: examState.examMode,
           questions: examState.questions, answers: examState.answers, flagged: examState.flagged,
@@ -1846,61 +1581,44 @@
         sessionStorage.setItem('ANGT_ACTIVE_EXAM_SNAPSHOT', JSON.stringify(snapshot));
       } catch (e) {}
     }
-    function clearExamStateSnapshot() {
-      try { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); } catch (e) {}
-    }
-     function checkForInterruptedExam() {
-  try {
-    const raw = sessionStorage.getItem('ANGT_ACTIVE_EXAM_SNAPSHOT');
-    if (!raw) return;
-    const snapshot = JSON.parse(raw);
-    if (!snapshot || !snapshot.participantId) return;
-    if (Date.now() > snapshot.endTimeMs + 60000) { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); return; }
+    function clearExamStateSnapshot() { try { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); } catch (e) {} }
 
-    let willAutoSubmit = false;
-    // Nếu đã từng bị cảnh cáo trước đó → F5 được tính là tái phạm
-    if ((snapshot.warnings || 0) >= 1) {
-      snapshot.warnings = (snapshot.warnings || 0) + 1;
-      sessionStorage.setItem('ANGT_ACTIVE_EXAM_SNAPSHOT', JSON.stringify(snapshot));
-      if (snapshot.warnings >= 2) {
-        snapshot.forceViolationSubmit = true;
-        willAutoSubmit = true;
-      }
-    }
+    // FIX #6: KHÔNG cộng warning khi reload; chỉ fail khi warnings >= 3
+    function checkForInterruptedExam() {
+      try {
+        const raw = sessionStorage.getItem('ANGT_ACTIVE_EXAM_SNAPSHOT');
+        if (!raw) return;
+        const snapshot = JSON.parse(raw);
+        if (!snapshot || !snapshot.participantId) return;
+        if (Date.now() > snapshot.endTimeMs + 60000) { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); return; }
 
-    // BUG FIX: gán 1 lần duy nhất, giữ nguyên forceViolationSubmit
-    window._pendingSnapshot = snapshot;
+        const willAutoSubmit = (snapshot.warnings || 0) >= 3;
+        if (willAutoSubmit) snapshot.forceViolationSubmit = true;
 
-    const nameEl = document.getElementById('interruptedName');
-    const progEl = document.getElementById('interruptedProgress');
-    if (nameEl) nameEl.textContent = `${snapshot.user?.rank || ''} ${snapshot.user?.name || ''}`.trim() || 'thí sinh';
-    if (progEl) progEl.textContent = `${Object.keys(snapshot.answers || {}).length}/${snapshot.questions?.length || 25} câu`;
+        window._pendingSnapshot = snapshot;
 
-    const modal = document.getElementById('examInterruptedModal');
-    if (modal) {
-      // Nếu sắp bị auto-submit do vi phạm lần 2 → đổi nội dung modal cho rõ ràng
-      if (willAutoSubmit) {
-        const title = modal.querySelector('h3');
-        const desc = modal.querySelector('p.text-slate-700');
-        const warn = modal.querySelector('p.text-red-700');
-        const btnResume = modal.querySelector('button.bg-emerald-600');
-        if (title) {
-          title.textContent = '⚠ VI PHẠM QUY CHẾ — BÀI THI SẼ BỊ NỘP';
-          title.className = 'text-base font-extrabold uppercase text-red-700';
+        const nameEl = document.getElementById('interruptedName');
+        const progEl = document.getElementById('interruptedProgress');
+        if (nameEl) nameEl.textContent = `${snapshot.user?.rank || ''} ${snapshot.user?.name || ''}`.trim() || 'thí sinh';
+        if (progEl) progEl.textContent = `${Object.keys(snapshot.answers || {}).length}/${snapshot.questions?.length || 25} câu`;
+
+        const modal = document.getElementById('examInterruptedModal');
+        if (modal) {
+          if (willAutoSubmit) {
+            const title = modal.querySelector('h3');
+            const desc = modal.querySelector('p.text-slate-700');
+            const warn = modal.querySelector('p.text-red-700');
+            const btnResume = modal.querySelector('button.bg-emerald-600');
+            if (title) { title.textContent = '⚠ VI PHẠM QUY CHẾ — BÀI THI SẼ BỊ NỘP'; title.className = 'text-base font-extrabold uppercase text-red-700'; }
+            if (desc) desc.innerHTML = `Đồng chí <b>${(snapshot.user?.name || '').replace(/[<>&"']/g, '')}</b> đã đạt ngưỡng cảnh cáo tối đa (3 lần) trước khi tải lại trang.<br>Hệ thống sẽ <b>TỰ ĐỘNG NỘP BÀI</b> ngay khi đồng chí xác nhận.`;
+            if (warn) warn.classList.add('hidden');
+            if (btnResume) { btnResume.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Chấp nhận nộp bài'; btnResume.className = 'flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase shadow'; }
+          }
+          modal.classList.remove('hidden');
         }
-        if (desc) {
-          desc.innerHTML = `Đồng chí <b>${(snapshot.user?.name || '').replace(/[<>&"']/g, '')}</b> đã tái phạm vi phạm lần 2 (tải lại trang khi đang cảnh cáo).<br>Hệ thống sẽ <b>TỰ ĐỘNG NỘP BÀI</b> ngay khi đồng chí xác nhận.`;
-        }
-        if (warn) warn.classList.add('hidden');
-        if (btnResume) {
-          btnResume.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Chấp nhận nộp bài';
-          btnResume.className = 'flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase shadow';
-        }
-      }
-      modal.classList.remove('hidden');
+      } catch (e) {}
     }
-  } catch (e) {}
-}
+
     function resumeInterruptedExam() {
       const s = window._pendingSnapshot;
       if (!s) return;
@@ -1912,7 +1630,7 @@
         window._pendingSnapshot = null;
         return;
       }
-           examState = {
+      examState = {
         active: true, submitted: false, participantId: s.participantId, userKey: s.userKey,
         user: s.user, vehicleType: s.vehicleType, examMode: s.examMode, questions: s.questions,
         answers: s.answers || {}, flagged: s.flagged || {}, currentIndex: s.currentIndex || 0,
@@ -1943,21 +1661,19 @@
       if (examState.warnings > 0) {
         const wBadge = document.getElementById('examWarningBadge');
         wBadge.classList.remove('hidden');
-        wBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo: ${examState.warnings}/2`;
+        wBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo: ${examState.warnings}/4`;
       }
       renderCurrentQuestion();
       renderQuestionGrid();
       startExamTimers();
-            updateLiveParticipantStatus();
+      updateLiveParticipantStatus();
       document.getElementById('examInterruptedModal').classList.add('hidden');
-      
-      // Nếu F5 khi đã có 1 cảnh cáo → tự động nộp với lý do vi phạm
+
       if (s.forceViolationSubmit) {
         window._pendingSnapshot = null;
         setTimeout(() => submitExam('violation'), 500);
         return;
       }
-      
       window._pendingSnapshot = null;
     }
     function discardInterruptedExam() {
@@ -1966,6 +1682,7 @@
       document.getElementById('examInterruptedModal').classList.add('hidden');
       window._pendingSnapshot = null;
     }
+
     function selectAnswer(optIndex) {
       if (!examState.active || examState.submitted) return;
       const q = examState.questions[examState.currentIndex];
@@ -1973,19 +1690,14 @@
       renderCurrentQuestion();
       renderQuestionGrid();
       examState._liveDirty = true;
-saveExamStateSnapshot();
+      saveExamStateSnapshot();
 
-      // Tự động chuyển sang câu tiếp theo sau 350ms
       if (examState.currentIndex < examState.questions.length - 1) {
         if (examState._autoNextTimer) clearTimeout(examState._autoNextTimer);
         examState._autoNextTimer = setTimeout(() => {
-          if (examState.active && !examState.submitted && examState.answers[q.id] === optIndex) {
-            nextQuestion();
-          }
+          if (examState.active && !examState.submitted && examState.answers[q.id] === optIndex) nextQuestion();
         }, 350);
       }
-
-      // Kiểm tra xem đã làm đủ 100% câu chưa
       checkExamCompletion();
     }
 
@@ -1993,43 +1705,20 @@ saveExamStateSnapshot();
       if (!examState.active) return;
       const q = examState.questions[examState.currentIndex];
       examState.flagged[q.id] = !examState.flagged[q.id];
-saveExamStateSnapshot();
+      saveExamStateSnapshot();
       renderCurrentQuestion();
       renderQuestionGrid();
-
     }
 
-    function prevQuestion() { 
-      clearAutoNextTimer(); 
-
-      if (examState.currentIndex > 0) { 
-        examState.currentIndex--; 
-        renderCurrentQuestion(); 
-        renderQuestionGrid(); 
-saveExamStateSnapshot();
-      } 
+    function prevQuestion() {
+      clearAutoNextTimer();
+      if (examState.currentIndex > 0) { examState.currentIndex--; renderCurrentQuestion(); renderQuestionGrid(); saveExamStateSnapshot(); }
     }
-    
-    function nextQuestion() { 
-      clearAutoNextTimer(); 
-
-      if (examState.currentIndex < examState.questions.length - 1) { 
-        examState.currentIndex++; 
-        renderCurrentQuestion(); 
-        renderQuestionGrid(); 
-saveExamStateSnapshot();
-      } 
+    function nextQuestion() {
+      clearAutoNextTimer();
+      if (examState.currentIndex < examState.questions.length - 1) { examState.currentIndex++; renderCurrentQuestion(); renderQuestionGrid(); saveExamStateSnapshot(); }
     }
-    
-    function jumpToQuestion(idx) { 
-      clearAutoNextTimer(); 
-
-      examState.currentIndex = idx; 
-      renderCurrentQuestion(); 
-      renderQuestionGrid(); 
-saveExamStateSnapshot();
-    }
-    
+    function jumpToQuestion(idx) { clearAutoNextTimer(); examState.currentIndex = idx; renderCurrentQuestion(); renderQuestionGrid(); saveExamStateSnapshot(); }
     function scrollToQuestionGrid() { document.getElementById('questionGrid').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
     function renderQuestionGrid() {
@@ -2049,36 +1738,47 @@ saveExamStateSnapshot();
       }).join('');
     }
 
+    // FIX #1 & #2: Ngưỡng 4 lần, ân hạn 30s, chỉ trigger qua blur handlers
     function handleVisibilityOrBlur() {
-  if (!examState.active || examState.submitted) return;
-  const override = getUserOverride(examState.userKey);
-  if (override.ignoreBlur || override.ignoreViolation) return;
+      if (!examState.active || examState.submitted) return;
+      if (isUnloading) return;
+      const override = getUserOverride(examState.userKey);
+      if (override.ignoreBlur || override.ignoreViolation) return;
 
-  const elapsed = Date.now() - examState.startTimeMs;
-  if (elapsed < 10000) return;
+      const elapsed = Date.now() - examState.startTimeMs;
+      if (elapsed < 30000) return;
 
-  examState.warnings++;
-  const wBadge = document.getElementById('examWarningBadge');
-  wBadge.classList.remove('hidden');
-  wBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo: ${examState.warnings}/2`;
-  updateLiveParticipantStatus();
-  saveExamStateSnapshot();   // ← DÒNG MỚI: lưu warnings vào snapshot
+      // Chống trùng lặp: bỏ qua nếu vừa xử lý trong 2 giây
+      const now = Date.now();
+      if (now - lastBlurProcessedAt < 2000) return;
+      lastBlurProcessedAt = now;
 
-  if (examState.warnings === 1) {
-    // Ẩn modal hoàn thành (nếu đang hiện) để không che modal cảnh cáo
-    document.getElementById('examCompleteModal').classList.add('hidden');
-    document.getElementById('antiCheatWarningModal').classList.remove('hidden');
-  } else if (examState.warnings >= 2) {
-    document.getElementById('antiCheatWarningModal').classList.add('hidden');
-    submitExam('violation');
-  }
-}
-    
+      examState.warnings++;
+      const wBadge = document.getElementById('examWarningBadge');
+      wBadge.classList.remove('hidden');
+      wBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo: ${examState.warnings}/4`;
+      updateLiveParticipantStatus();
+      saveExamStateSnapshot();
+
+      if (examState.warnings <= 3) {
+        document.getElementById('examCompleteModal').classList.add('hidden');
+        // FIX #1: Cập nhật số cảnh cáo động
+        const countEl = document.getElementById('antiCheatWarningCount');
+        const remainEl = document.getElementById('antiCheatWarningRemaining');
+        if (countEl) countEl.textContent = examState.warnings;
+        if (remainEl) remainEl.textContent = String(4 - examState.warnings).padStart(2, '0');
+        document.getElementById('antiCheatWarningModal').classList.remove('hidden');
+      } else {
+        document.getElementById('antiCheatWarningModal').classList.add('hidden');
+        submitExam('violation');
+      }
+    }
+
     function acknowledgeAntiCheatWarning() { document.getElementById('antiCheatWarningModal').classList.add('hidden'); }
 
     function confirmSubmitExam() {
       if (!examState.active || examState.submitted) return;
-      clearAutoNextTimer(); // Đảm bảo không bị tự next khi đang hiện thông báo
+      clearAutoNextTimer();
       const total = examState.questions.length;
       const done = Object.keys(examState.answers).length;
       if (confirm(done < total ? `Đồng chí mới làm ${done}/${total} câu. Chắc chắn nộp bài?` : `Xác nhận nộp bài (${done}/${total} câu)?`)) {
@@ -2086,29 +1786,23 @@ saveExamStateSnapshot();
       }
     }
 
-       const _evalCache = new Map();
-
+    const _evalCache = new Map();
     function invalidateEvalCache(recordId) {
       if (!recordId) { _evalCache.clear(); return; }
       const prefix = String(recordId) + '|';
-      for (const key of Array.from(_evalCache.keys())) {
-        if (key.startsWith(prefix)) _evalCache.delete(key);
-      }
+      for (const key of Array.from(_evalCache.keys())) { if (key.startsWith(prefix)) _evalCache.delete(key); }
     }
 
     function evaluateSubmissionRecord(record) {
       try {
         if (!record || typeof record !== 'object') return record;
         const override = getUserOverride(record.userKey);
-              const ovSig = `${override.ignoreCritical ? 1 : 0}${override.ignoreViolation ? 1 : 0}`;
-        // Cache key bao gồm cả adminModifiedAt để tự invalidate khi admin sửa
+        const ovSig = `${override.ignoreCritical ? 1 : 0}${override.ignoreViolation ? 1 : 0}`;
         const cacheKey = `${record.id}|${record.submittedAt || 0}|${record.adminModifiedAt || 0}|${ovSig}`;
-
         if (_evalCache.has(cacheKey)) return _evalCache.get(cacheKey);
 
         const cfg = VEHICLE_CONFIG[record.vehicleType || 'moto'];
         let correctCount = 0, failedCritical = false;
-
         (record.questions || []).forEach(q => {
           if (!q) return;
           const userAns = record.answers ? record.answers[q.id] : undefined;
@@ -2121,22 +1815,14 @@ saveExamStateSnapshot();
         const effectiveViolation = (record.submitReason === 'violation' || record.submitReason === 'kick') && !override.ignoreViolation;
         const passed = !effectiveViolation && !effectiveFailedCritical && (correctCount >= cfg.passScore);
         const point10 = ((correctCount / cfg.totalQuestions) * 10).toFixed(1);
-
         const result = { ...record, correctCount, totalQuestions: cfg.totalQuestions, point10, failedCritical: effectiveFailedCritical, violated: effectiveViolation, passed };
         _evalCache.set(cacheKey, result);
-
-               // Giới hạn cache size để tránh memory leak
         if (_evalCache.size > 3000) {
-          // Xóa 500 entry cũ nhất cùng lúc thay vì 1 entry mỗi lần → tránh lag
           const keysToRemove = Array.from(_evalCache.keys()).slice(0, 500);
           keysToRemove.forEach(k => _evalCache.delete(k));
         }
-
         return result;
-      } catch (err) {
-        console.error('evaluateSubmissionRecord lỗi:', err, record);
-        return record;
-      }
+      } catch (err) { console.error('evaluateSubmissionRecord lỗi:', err, record); return record; }
     }
 
     function submitExam(reason = 'manual') {
@@ -2148,7 +1834,7 @@ saveExamStateSnapshot();
       if (examState.heartbeatInterval) clearInterval(examState.heartbeatInterval);
 
       const usedSec = Math.min(examState.durationSec, Math.max(1, Math.round((Date.now() - examState.startTimeMs) / 1000)));
-           const rawRecord = {
+      const rawRecord = {
         id: examState.participantId, userKey: examState.userKey,
         sessionNumber: appSettings.sessionNumber, roomCode: appSettings.roomCode,
         user: examState.user, vehicleType: examState.vehicleType, examMode: examState.examMode,
@@ -2168,20 +1854,14 @@ saveExamStateSnapshot();
       const idx = safeResults.findIndex(r => r && r.id === finalRecord.id);
       if (idx >= 0) safeResults[idx] = finalRecord; else safeResults.unshift(finalRecord);
       const saved = setLocalList(STORAGE_KEYS.RESULTS, safeResults);
-if (saved) clearExamStateSnapshot();
-
-      if (!saved) {
-        console.error('Không thể lưu kết quả vào localStorage!');
-      }
+      if (saved) clearExamStateSnapshot();
 
       pushCloudNode(`results/${finalRecord.id}`, finalRecord);
       sendWebhookNotification(finalRecord);
       showResultScreen(finalRecord);
 
-         try {
-        if (!document.getElementById('screenAdmin').classList.contains('hidden')) {
-          renderAdminDashboard();
-        }
+      try {
+        if (!document.getElementById('screenAdmin').classList.contains('hidden')) renderAdminDashboard();
       } catch (e) { console.error('renderAdminDashboard sau khi nộp lỗi:', e); }
     }
 
@@ -2197,17 +1877,16 @@ if (saved) clearExamStateSnapshot();
       document.getElementById('reviewListContainer').classList.add('hidden');
       document.getElementById('violationAlertBox').classList.toggle('hidden', !rec.violated);
 
-           const forceEndBox = document.getElementById('forceEndNoticeBox');
+      const forceEndBox = document.getElementById('forceEndNoticeBox');
       const isForceEnd = rec.submitReason === 'force_end';
       const isDisconnected = rec.submitReason === 'disconnected';
       if (forceEndBox) {
         forceEndBox.classList.toggle('hidden', !(isForceEnd || isDisconnected));
         if (isDisconnected) {
-          // Đổi nội dung box cho phù hợp với lý do mất kết nối
           const titleEl = forceEndBox.querySelector('.uppercase');
           const descEl = titleEl ? titleEl.nextElementSibling : null;
-          if (titleEl) titleEl.textContent = 'Bài thi tự động nộp do mất kết nối quá 60 giây!';
-          if (descEl) descEl.textContent = 'Hệ thống không nhận được tín hiệu từ thiết bị của đồng chí trong hơn 60 giây. Bài thi đã được nộp với các đáp án đã chọn trước đó.';
+          if (titleEl) titleEl.textContent = 'Bài thi tự động nộp do mất kết nối quá 3 phút!';
+          if (descEl) descEl.textContent = 'Hệ thống không nhận được tín hiệu từ thiết bị của đồng chí trong hơn 3 phút. Bài thi đã được nộp với các đáp án đã chọn trước đó.';
         }
       }
 
@@ -2225,9 +1904,9 @@ if (saved) clearExamStateSnapshot();
         let reasonTxt = 'Chưa đủ số câu đúng quy định';
         if (rec.violated) reasonTxt = rec.submitReason === 'kick' ? 'Bị Chỉ huy chấm dứt bài thi' : 'Vi phạm quy chế thoát màn hình';
         else if (rec.failedCritical) reasonTxt = 'Trả lời SAI câu hỏi điểm liệt';
-                else if (rec.submitReason === 'timeout') reasonTxt = 'Hết thời gian làm bài (Nộp tự động)';
+        else if (rec.submitReason === 'timeout') reasonTxt = 'Hết thời gian làm bài (Nộp tự động)';
         else if (rec.submitReason === 'force_end') reasonTxt = 'Bài thi kết thúc theo lệnh Chỉ huy';
-        else if (rec.submitReason === 'disconnected') reasonTxt = 'Mất kết nối quá 60 giây (Nộp tự động)';
+        else if (rec.submitReason === 'disconnected') reasonTxt = 'Mất kết nối quá 3 phút (Nộp tự động)';
         sub.textContent = `${rec.user.rank} ${rec.user.name} • Lý do: ${reasonTxt}`;
       }
 
@@ -2237,7 +1916,6 @@ if (saved) clearExamStateSnapshot();
       critEl.textContent = rec.failedCritical ? 'SAI ĐIỂM LIỆT' : 'An toàn';
       critEl.className = rec.failedCritical ? 'text-sm font-extrabold text-red-600 mt-1' : 'text-sm font-extrabold text-emerald-600 mt-1';
       document.getElementById('resTimeText').textContent = formatDuration(rec.usedSec || 0);
-
       renderReviewAnswersList(rec);
     }
 
@@ -2284,11 +1962,10 @@ if (saved) clearExamStateSnapshot();
       let currentCorrect = 0;
       examState.questions.forEach(q => { if (Number(examState.answers[q.id]) === Number(q.a)) currentCorrect++; });
 
-           const entry = {
+      const entry = {
         id: examState.participantId, userKey: examState.userKey,
         sessionNumber: appSettings.sessionNumber, roomCode: appSettings.roomCode,
-        user: examState.user, vehicleType: examState.vehicleType,
-        examMode: examState.examMode,
+        user: examState.user, vehicleType: examState.vehicleType, examMode: examState.examMode,
         examSeed: examState.examSeed || 0,
         examModeMeta: examState.examModeMeta || examState.examMode,
         answeredCount: Object.keys(examState.answers).length, currentCorrect,
@@ -2297,32 +1974,25 @@ if (saved) clearExamStateSnapshot();
         lastActiveMs: Date.now(), questions: examState.questions, answers: examState.answers,
         adminModifiedAt: examState.lastAdminSyncAt || undefined
       };
-
       const idx = safeLive.findIndex(x => x && x.id === entry.id);
       if (idx >= 0) safeLive[idx] = entry; else safeLive.unshift(entry);
       setLocalList(STORAGE_KEYS.LIVE, safeLive);
       pushCloudNode(`live/${entry.id}`, entry);
     }
 
-       function removeLiveParticipantById(participantId) {
+    function removeLiveParticipantById(participantId) {
       const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
       setLocalList(STORAGE_KEYS.LIVE, (Array.isArray(liveList) ? liveList : []).filter(x => x && x.id !== participantId));
       deleteCloudNode(`live/${participantId}`);
       deleteCloudNode(`control/${participantId}`);
-      // Retry xóa sau 1.5s để dọn "ghost live" nếu pushCloudNode đang bay khi nộp bài
       setTimeout(() => { deleteCloudNode(`live/${participantId}`); }, 1500);
     }
 
     async function kickLiveParticipant(participantId, userName) {
       if (!confirm(`Chấm dứt NGAY bài thi của "${userName}"?\n\nBài thi sẽ được nộp với các đáp án đã chọn trên thiết bị thí sinh.`)) return;
-
       const base = getFirebaseBase();
       if (base) {
-        await pushCloudNode(`control/${participantId}`, {
-          action: 'force_end',
-          useCurrentAnswers: true,
-          timestamp: Date.now()
-        });
+        await pushCloudNode(`control/${participantId}`, { action: 'force_end', useCurrentAnswers: true, timestamp: Date.now() });
         alert(`Đã gửi lệnh chấm dứt bài thi cho ${userName}.\nThiết bị của thí sinh sẽ tự động nộp bài trong vòng vài giây tới.`);
       } else {
         if (!confirm('Chưa kết nối Firebase nên không thể gửi lệnh tới thiết bị thí sinh.\n\nChỉ xóa khỏi danh sách trên máy Chỉ huy?')) return;
@@ -2340,94 +2010,48 @@ if (saved) clearExamStateSnapshot();
       renderAdminDashboard();
     }
 
-           function pruneStaleLiveParticipants() {
+    // FIX #2: STALE 180s, KHÔNG auto-submit, chỉ gửi warn_stale
+    function pruneStaleLiveParticipants() {
       const now = Date.now();
       const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
       const safeLive = Array.isArray(liveList) ? liveList : [];
-      // Mất heartbeat > 60s → coi như treo/mất kết nối → tự động nộp bài
-      const STALE_MS = 60000;
+      const STALE_MS = 180000;
 
       const valid = [];
-      const staleToAutoSubmit = [];
+      const staleToWarn = [];
 
       safeLive.forEach(p => {
         if (!p) return;
-        // Hết thời gian thi + 2 phút → chắc chắn kết thúc → cũng auto-submit
         if (p.endTimeMs && now > p.endTimeMs + 120000) {
-          staleToAutoSubmit.push(p);
+          // Chỉ hết giờ + 2 phút mới coi là kết thúc chắc chắn
+          staleToWarn.push(p);
           return;
         }
-        // Mất heartbeat > 60s → treo/mất kết nối → auto-submit
         if (p.lastActiveMs && now - p.lastActiveMs > STALE_MS) {
-          staleToAutoSubmit.push(p);
+          staleToWarn.push(p);
           return;
         }
         valid.push(p);
       });
 
-      if (staleToAutoSubmit.length === 0) return;
+      if (staleToWarn.length === 0) return;
 
-      // 1. Cập nhật danh sách live (chỉ giữ người còn sống)
       setLocalList(STORAGE_KEYS.LIVE, valid);
-
-      // 2. Với mỗi thí sinh treo → tạo bản ghi kết quả từ đáp án hiện tại
-      const results = getLocalList(STORAGE_KEYS.RESULTS, []);
-      const safeResults = Array.isArray(results) ? results : [];
       const base = getFirebaseBase();
-      const createdRecords = [];
 
-          // Tạo Set một lần để tra cứu O(1)
-      const existingResultIds = new Set(safeResults.map(r => r && r.id).filter(Boolean));
-      
-      staleToAutoSubmit.forEach(item => {
+      staleToWarn.forEach(item => {
         if (!item) return;
-
-        // Tránh trùng nếu đã có bản ghi (do tab admin khác đã xử lý)
-        if (existingResultIds.has(item.id)) {
-          if (base) deleteCloudNode(`live/${item.id}`);
-          return;
-        }
-
-        // Tạo record kết quả với đáp án hiện có
-        const usedSec = Math.max(1, Math.round((now - (item.startTimeMs || now)) / 1000));
-                const rawRecord = {
-          id: item.id, userKey: item.userKey,
-          sessionNumber: item.sessionNumber || appSettings.sessionNumber,
-          roomCode: item.roomCode || appSettings.roomCode,
-          user: item.user, vehicleType: item.vehicleType, examMode: item.examMode || 'random',
-          questions: item.questions || [], answers: { ...(item.answers || {}) },
-          usedSec, warnings: item.warnings || 0,
-          submitReason: 'disconnected',
-          forcedReason: 'stale_auto_submit',
-          examSeed: item.examSeed || 0,
-          examModeMeta: item.examModeMeta || item.examMode || 'random',
-          submittedAt: now, submittedAtText: new Date().toLocaleString('vi-VN')
-        };
-        const finalRecord = evaluateSubmissionRecord(rawRecord);
-
-        const idx = safeResults.findIndex(r => r && r.id === finalRecord.id);
-        if (idx >= 0) safeResults[idx] = finalRecord; else safeResults.unshift(finalRecord);
-
-        createdRecords.push(finalRecord.id);
-
+        // KHÔNG tạo record kết quả, KHÔNG auto-submit
+        // Chỉ gửi signal cảnh báo để client tự biết (nếu còn online)
         if (base) {
-          pushCloudNode(`results/${finalRecord.id}`, finalRecord);
-          deleteCloudNode(`live/${item.id}`);
-          // Gửi signal để nếu client quay lại (mạng có lại) → tự nộp khớp bản ghi này
           pushCloudNode(`control/${item.id}`, {
-            action: 'force_end',
-            useCurrentAnswers: true,
-            reason: 'stale_auto_submit',
+            action: 'warn_stale',
             timestamp: now
           });
+          deleteCloudNode(`live/${item.id}`);
         }
       });
-
-      if (createdRecords.length > 0) {
-        setLocalList(STORAGE_KEYS.RESULTS, safeResults);
-        createdRecords.forEach(id => invalidateEvalCache(id));
-        console.warn('[pruneStaleLiveParticipants] Đã tự động nộp bài cho', createdRecords.length, 'thí sinh mất kết nối.');
-      }
+      console.warn(`[pruneStaleLiveParticipants] Đã ẩn ${staleToWarn.length} thí sinh nghi treo khỏi danh sách hiển thị (KHÔNG tự nộp bài).`);
     }
 
     function openAdminModal() {
@@ -2467,11 +2091,12 @@ if (saved) clearExamStateSnapshot();
       renderQuestionBankList();
 
       if (adminSyncInterval) clearInterval(adminSyncInterval);
+      // FIX #3: Admin poll 8s thay vì 3s
       adminSyncInterval = setInterval(() => {
         pruneStaleLiveParticipants();
         forcePullCloudData(false);
         renderAdminDashboard();
-      }, 3000);
+      }, 8000);
     }
 
     function closeAdminScreen() {
@@ -2485,13 +2110,7 @@ if (saved) clearExamStateSnapshot();
       }
     }
 
-    function forceRefreshDashboard() {
-      try {
-        renderAdminDashboard();
-      } catch (e) {
-        console.error('forceRefreshDashboard lỗi:', e);
-      }
-    }
+    function forceRefreshDashboard() { try { renderAdminDashboard(); } catch (e) { console.error('forceRefreshDashboard lỗi:', e); } }
 
     function switchAdminTab(tabId) {
       ['Monitor', 'Cloud', 'Bank'].forEach(t => {
@@ -2510,10 +2129,7 @@ if (saved) clearExamStateSnapshot();
         openAdminParticipantContextMenu({ preventDefault(){}, stopPropagation(){}, clientX: t.clientX, clientY: t.clientY }, recordId, userKey, isLive);
       }, 450);
     }
-
-    function cancelTouchLongPress() {
-      if (touchPressTimer) { clearTimeout(touchPressTimer); touchPressTimer = null; }
-    }
+    function cancelTouchLongPress() { if (touchPressTimer) { clearTimeout(touchPressTimer); touchPressTimer = null; } }
 
     function renderAdminDashboard() {
       try {
@@ -2550,18 +2166,18 @@ if (saved) clearExamStateSnapshot();
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase ${p.vehicleType === 'oto' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}">${p.vehicleType === 'oto' ? 'Ô TÔ' : 'MÔ TÔ'}</span>
                     <span class="font-extrabold text-slate-900 truncate">${escapeHtml(p.user?.rank)} ${escapeHtml(p.user?.name)}</span>
-                    ${p.warnings > 0 ? `<span class="px-1.5 py-0.2 rounded bg-red-100 text-red-700 font-extrabold text-[9px]"><i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo ${p.warnings}/2</span>` : ''}
+                    ${p.warnings > 0 ? `<span class="px-1.5 py-0.2 rounded bg-red-100 text-red-700 font-extrabold text-[9px]"><i class="fa-solid fa-triangle-exclamation"></i> Cảnh cáo ${p.warnings}/4</span>` : ''}
                     ${isStale ? '<span class="text-[9px] font-bold text-amber-700 bg-amber-100 px-1.5 rounded">Nghi treo</span>' : ''}
                   </div>
                   <div class="text-[11px] text-slate-500 truncate mt-0.5">
-                    ${escapeHtml(p.user?.unit)} • Đã làm: <b>${p.answeredCount}/${p.totalQuestions}</b> (Đúng: ${p.currentCorrect || 0}) • Còn: <b>${formatDuration(remSec)}</b>
+                    ${escapeHtml(p.user?.unit)} • Đã làm: <b>${p.answeredCount}/${p.totalQuestions}</b> • Thời gian còn lại: <b>${formatDuration(remSec)}</b>
                   </div>
                 </div>
                 <div class="shrink-0 flex items-center justify-center">
-                    <button type="button" onclick="event.stopPropagation(); forceRemoveLive('${safePid}', '${escapeAttr(p.user?.name || '')}')"
-                            class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition" title="Xóa quân nhân khỏi danh sách">
-                        <i class="fa-solid fa-xmark"></i> Xóa
-                    </button>
+                  <button type="button" onclick="event.stopPropagation(); forceRemoveLive('${safePid}', '${escapeAttr(p.user?.name || '')}')"
+                          class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition" title="Xóa quân nhân khỏi danh sách">
+                    <i class="fa-solid fa-xmark"></i> Xóa
+                  </button>
                 </div>
               </div>`;
           }).join('');
@@ -2632,14 +2248,14 @@ if (saved) clearExamStateSnapshot();
                 </td>
                 <td class="p-2.5 pointer-events-none">
                   <div class="font-extrabold text-sm ${r.passed ? 'text-emerald-700' : 'text-red-600'}">${r.correctCount}/${r.totalQuestions} (${r.point10}đ)</div>
-                                   <div class="text-[10px] text-slate-500">TG: ${formatDuration(r.usedSec || 0)} ${r.submitReason === 'timeout' ? '• Tự động' : (r.submitReason === 'force_end' ? '• Chỉ huy kết thúc' : (r.submitReason === 'disconnected' ? '• Mất kết nối' : ''))}</div>
+                  <div class="text-[10px] text-slate-500">TG: ${formatDuration(r.usedSec || 0)} ${r.submitReason === 'timeout' ? '• Tự động' : (r.submitReason === 'force_end' ? '• Chỉ huy kết thúc' : (r.submitReason === 'disconnected' ? '• Mất kết nối' : ''))}</div>
                 </td>
                 <td class="p-2.5 pointer-events-none">
                   ${r.passed
                     ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase">ĐẠT</span>'
                     : `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[10px] uppercase">${r.violated ? 'VI PHẠM' : (r.failedCritical ? 'LIỆT' : 'KHÔNG ĐẠT')}</span>`}
                 </td>
-                                <td class="p-2.5 text-right whitespace-nowrap space-x-1 no-print">
+                <td class="p-2.5 text-right whitespace-nowrap space-x-1 no-print">
                   <button type="button" onclick="event.stopPropagation(); viewAdminExamResult('${safeRid}')"
                     class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-[11px] font-bold" title="Xem chi tiết bài làm">
                     <i class="fa-solid fa-eye"></i>
@@ -2708,7 +2324,6 @@ if (saved) clearExamStateSnapshot();
       if (ctxMenuJustOpened) return;
       ctxMenuJustOpened = true;
       setTimeout(() => { ctxMenuJustOpened = false; }, 400);
-
       if (e && e.preventDefault) e.preventDefault();
       if (e && e.stopPropagation) e.stopPropagation();
       ctxMenuTarget = { id: recordId, userKey, isLive };
@@ -2727,7 +2342,6 @@ if (saved) clearExamStateSnapshot();
         el.textContent = active ? 'BẬT' : 'TẮT';
         el.className = active ? 'px-2 py-0.5 rounded bg-emerald-600 text-[10px] text-white font-extrabold' : 'px-2 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400 font-bold';
       };
-
       setBadge('ctxHintStateBadge', ov.showHint);
       setBadge('ctxIgnoreBlurBadge', ov.ignoreBlur);
       setBadge('ctxIgnoreViolationBadge', ov.ignoreViolation);
@@ -2735,7 +2349,6 @@ if (saved) clearExamStateSnapshot();
 
       const btnRemove = document.getElementById('ctxBtnRemoveLive');
       if (btnRemove) btnRemove.classList.toggle('hidden', !isLive);
-
       const btnForceEnd = document.querySelector('button[onclick*="force_end_exam"]');
       if (btnForceEnd) btnForceEnd.classList.toggle('hidden', !isLive);
 
@@ -2799,14 +2412,10 @@ if (saved) clearExamStateSnapshot();
     }
 
     function openForceEndModal(recordId, isLive) {
-      if (!isLive) {
-        alert('Chỉ áp dụng cho thí sinh đang làm bài (Live).');
-        return;
-      }
+      if (!isLive) { alert('Chỉ áp dụng cho thí sinh đang làm bài (Live).'); return; }
       const list = getLocalList(STORAGE_KEYS.LIVE, []);
       const item = (Array.isArray(list) ? list : []).find(x => x && x.id === recordId);
       if (!item) { alert('Không tìm thấy thí sinh đang thi!'); return; }
-
       ctxMenuTarget = { id: recordId, userKey: item.userKey, isLive: true };
       document.getElementById('forceEndTargetName').textContent = `${item.user?.rank || ''} ${item.user?.name || ''} (${item.user?.unit || ''})`;
       const maxQ = item.questions?.length || 25;
@@ -2817,31 +2426,25 @@ if (saved) clearExamStateSnapshot();
       document.getElementById('forceEndModal').classList.remove('hidden');
     }
 
-    function closeForceEndModal() {
-      document.getElementById('forceEndModal').classList.add('hidden');
-    }
+    function closeForceEndModal() { document.getElementById('forceEndModal').classList.add('hidden'); }
 
     async function confirmForceEndExam() {
       const targetCorrect = Math.max(0, parseInt(document.getElementById('inpForceEndScore').value || '0', 10));
       const { id } = ctxMenuTarget;
       if (!id) return;
-
       const list = getLocalList(STORAGE_KEYS.LIVE, []);
       const item = (Array.isArray(list) ? list : []).find(x => x && x.id === id);
       if (!item) { alert('Không tìm thấy thí sinh!'); closeForceEndModal(); return; }
 
       const maxQ = item.questions?.length || 0;
       const finalTarget = Math.min(maxQ, targetCorrect);
-
       const forcedAnswers = buildAnswersForTargetScore(item.questions || [], item.answers || {}, finalTarget);
-
       const base = getFirebaseBase();
       if (!base) {
         alert('Chức năng kết thúc từ xa cần kết nối Firebase Database.\nHãy cấu hình Firebase ở tab "Cấu hình Kho Ảnh & Cloud".');
         closeForceEndModal();
         return;
       }
-
       try {
         await pushCloudNode(`control/${id}`, {
           action: 'force_end',
@@ -2851,10 +2454,7 @@ if (saved) clearExamStateSnapshot();
           timestamp: Date.now()
         });
         alert(`Đã gửi lệnh KẾT THÚC BÀI THI với ${finalTarget}/${maxQ} câu đúng.\nThiết bị của thí sinh sẽ tự động nộp bài trong vài giây tới.`);
-      } catch (e) {
-        alert('Không thể gửi lệnh. Vui lòng kiểm tra kết nối Firebase.');
-      }
-
+      } catch (e) { alert('Không thể gửi lệnh. Vui lòng kiểm tra kết nối Firebase.'); }
       closeForceEndModal();
       renderAdminDashboard();
     }
@@ -2878,14 +2478,12 @@ if (saved) clearExamStateSnapshot();
       const safeList = Array.isArray(list) ? list : [];
       const idx = safeList.findIndex(x => x && x.id === recordId);
       if (idx < 0) return;
-
       const item = safeList[idx];
       const cfg = VEHICLE_CONFIG[item.vehicleType || 'moto'];
       const targetScore = Math.min(cfg.totalQuestions, cfg.passScore + 2);
       item.answers = buildAnswersForTargetScore(item.questions || [], item.answers || {}, targetScore);
-
       if (!isLive) {
-             invalidateEvalCache(item.id);
+        invalidateEvalCache(item.id);
         safeList[idx] = evaluateSubmissionRecord(item);
         pushCloudNode(`results/${item.id}`, safeList[idx]);
       } else {
@@ -2902,7 +2500,6 @@ if (saved) clearExamStateSnapshot();
       const list = getLocalList(isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS, []);
       const item = (Array.isArray(list) ? list : []).find(x => x && x.id === recordId);
       if (!item || !item.questions) return;
-
       ctxMenuTarget = { id: recordId, userKey: item.userKey, isLive };
       tempCustomAnswers = { ...(item.answers || {}) };
       document.getElementById('customScoreModalTitle').textContent = `Chấm Điểm & Sửa Đáp Án: ${item.user?.rank || ''} ${item.user?.name || ''}`;
@@ -2957,11 +2554,10 @@ if (saved) clearExamStateSnapshot();
       const safeList = Array.isArray(list) ? list : [];
       const idx = safeList.findIndex(x => x && x.id === ctxMenuTarget.id);
       if (idx < 0) return;
-
-           safeList[idx].answers = { ...tempCustomAnswers };
+      safeList[idx].answers = { ...tempCustomAnswers };
       if (!ctxMenuTarget.isLive) {
         invalidateEvalCache(safeList[idx].id);
-        safeList[idx].adminModifiedAt = Date.now();   // ← THÊM DÒNG NÀY
+        safeList[idx].adminModifiedAt = Date.now();
         safeList[idx] = evaluateSubmissionRecord(safeList[idx]);
         pushCloudNode(`results/${safeList[idx].id}`, safeList[idx]);
       } else {
@@ -2978,23 +2574,15 @@ if (saved) clearExamStateSnapshot();
     }
 
     function closeCustomScoreModal() { document.getElementById('customScoreModal').classList.add('hidden'); }
-    
-       async function forceRemoveLive(participantId, userName) {
+
+    async function forceRemoveLive(participantId, userName) {
       if (!confirm(`Xóa quân nhân "${userName}" khỏi danh sách đang làm bài?\n\nĐáp án hiện tại sẽ được LƯU vào Bảng kết quả với lý do "Chỉ huy kết thúc".`)) return;
-      
-      // 1. Lấy dữ liệu live TRƯỚC KHI xóa
       const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
       const item = (Array.isArray(liveList) ? liveList : []).find(x => x && x.id === participantId);
-      
-      if (!item) {
-        removeLiveParticipantById(participantId);
-        renderAdminDashboard();
-        return;
-      }
-      
-      // 2. Tạo bản ghi kết quả từ đáp án hiện tại (offline fallback)
+      if (!item) { removeLiveParticipantById(participantId); renderAdminDashboard(); return; }
+
       const usedSec = Math.max(1, Math.round((Date.now() - (item.startTimeMs || Date.now())) / 1000));
-           const rawRecord = {
+      const rawRecord = {
         id: item.id, userKey: item.userKey,
         sessionNumber: appSettings.sessionNumber, roomCode: appSettings.roomCode,
         user: item.user, vehicleType: item.vehicleType, examMode: item.examMode || 'random',
@@ -3006,27 +2594,19 @@ if (saved) clearExamStateSnapshot();
         submittedAt: Date.now(), submittedAtText: new Date().toLocaleString('vi-VN')
       };
       const finalRecord = evaluateSubmissionRecord(rawRecord);
-      
-      // 3. Lưu kết quả vào local + cloud (không mất dữ liệu)
+
       const results = getLocalList(STORAGE_KEYS.RESULTS, []);
       const safeResults = Array.isArray(results) ? results : [];
       const idx = safeResults.findIndex(r => r && r.id === finalRecord.id);
       if (idx >= 0) safeResults[idx] = finalRecord; else safeResults.unshift(finalRecord);
       setLocalList(STORAGE_KEYS.RESULTS, safeResults);
       pushCloudNode(`results/${finalRecord.id}`, finalRecord);
-      
-      // 4. Xóa khỏi live + gửi signal để client online tự nộp
+
       removeLiveParticipantById(participantId);
       const base = getFirebaseBase();
       if (base) {
-        await pushCloudNode(`control/${participantId}`, {
-          action: 'force_end',
-          useCurrentAnswers: true,
-          reason: 'admin_removed',
-          timestamp: Date.now()
-        });
+        await pushCloudNode(`control/${participantId}`, { action: 'force_end', useCurrentAnswers: true, reason: 'admin_removed', timestamp: Date.now() });
       }
-      
       renderAdminDashboard();
       alert(`Đã kết thúc bài thi của ${userName}.\nKết quả đã lưu: ${finalRecord.correctCount}/${finalRecord.totalQuestions} câu đúng.`);
     }
@@ -3035,9 +2615,7 @@ if (saved) clearExamStateSnapshot();
       const results = getLocalList(STORAGE_KEYS.RESULTS, []).map(r => evaluateSubmissionRecord(r));
       const rec = results.find(r => r && r.id === recordId);
       if (!rec) { alert('Không tìm thấy dữ liệu bài thi!'); return; }
-
       document.getElementById('adminViewExamModalTitle').textContent = `Chi tiết bài thi: ${rec.user?.rank || ''} ${rec.user?.name || ''} (${rec.user?.unit || ''})`;
-      
       const box = document.getElementById('adminViewExamContent');
       box.innerHTML = (rec.questions || []).map((q, idx) => {
         const userAns = rec.answers ? rec.answers[q.id] : undefined;
@@ -3061,18 +2639,15 @@ if (saved) clearExamStateSnapshot();
             </div>
           </div>`;
       }).join('');
-
-           document.getElementById('adminViewExamModal').classList.remove('hidden');
+      document.getElementById('adminViewExamModal').classList.remove('hidden');
     }
 
     function auditAdminExamRecord(recordId) {
       const results = getLocalList(STORAGE_KEYS.RESULTS, []).map(r => evaluateSubmissionRecord(r));
       const rec = results.find(r => r && r.id === recordId);
       if (!rec) { alert('Không tìm thấy dữ liệu bài thi!'); return; }
-
       const audit = auditExamRecord(rec);
       const userName = `${rec.user?.rank || ''} ${rec.user?.name || ''} (${rec.user?.unit || ''})`.trim();
-
       const lines = [];
       lines.push(`🔍 KIỂM TRA TÍNH MINH BẠCH CỦA ĐỀ THI`);
       lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
@@ -3081,7 +2656,6 @@ if (saved) clearExamStateSnapshot();
       lines.push(`Chế độ chọn đề: ${audit.modeMeta || rec.examModeMeta || 'random'}`);
       lines.push(`Seed: ${audit.seed !== undefined ? audit.seed : '(không có — record cũ)'}`);
       lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-
       if (audit.legacy) {
         lines.push(`⚠️ KHÔNG THỂ AUDIT`);
         lines.push(``);
@@ -3101,28 +2675,20 @@ if (saved) clearExamStateSnapshot();
         if (audit.diffs && audit.diffs.length > 0) {
           lines.push(``);
           lines.push(`Chi tiết khác biệt (tối đa 10 câu đầu):`);
-          audit.diffs.slice(0, 10).forEach(d => {
-            lines.push(`  • Câu ${d.index}: gốc #${d.originalId} → reproduce #${d.reproducedId}`);
-          });
-          if (audit.diffs.length > 10) {
-            lines.push(`  ... và ${audit.diffs.length - 10} câu khác`);
-          }
+          audit.diffs.slice(0, 10).forEach(d => { lines.push(`  • Câu ${d.index}: gốc #${d.originalId} → reproduce #${d.reproducedId}`); });
+          if (audit.diffs.length > 10) lines.push(`  ... và ${audit.diffs.length - 10} câu khác`);
         }
         lines.push(``);
         lines.push(`→ Có thể do: ngân hàng câu hỏi đã bị thay đổi (import/reset),`);
         lines.push(`   hoặc record đã bị chỉnh sửa sau khi thi.`);
       }
-
       alert(lines.join('\n'));
     }
 
-    function closeAdminViewExamModal() {
-      document.getElementById('adminViewExamModal').classList.add('hidden');
-    }
+    function closeAdminViewExamModal() { document.getElementById('adminViewExamModal').classList.add('hidden'); }
 
-       let _cachedFbBase = null;
+    let _cachedFbBase = null;
     let _cachedFbBaseSig = '';
-
     function getFirebaseBase() {
       const sig = (appSettings.firebaseUrl || '') + '|' + (appSettings.roomCode || '');
       if (_cachedFbBaseSig === sig && _cachedFbBase !== null) return _cachedFbBase;
@@ -3158,19 +2724,16 @@ if (saved) clearExamStateSnapshot();
         if (res.ok) {
           const data = await res.json();
           if (data) {
-                                   if (data.results && typeof data.results === 'object') {
+            if (data.results && typeof data.results === 'object') {
               const cloudResults = Object.values(data.results);
               const localResults = getLocalList(STORAGE_KEYS.RESULTS, []);
               const mapRes = new Map();
               (Array.isArray(localResults) ? localResults : []).forEach(r => { if (r && r.id) mapRes.set(r.id, r); });
-              // Timestamp hiệu lực = max(submittedAt, adminModifiedAt)
               const getRecTime = (x) => Math.max(x.submittedAt || 0, x.adminModifiedAt || 0);
               cloudResults.forEach(r => {
                 if (!r || !r.id) return;
                 const existing = mapRes.get(r.id);
-                if (!existing || getRecTime(r) > getRecTime(existing)) {
-                  mapRes.set(r.id, r);
-                }
+                if (!existing || getRecTime(r) > getRecTime(existing)) mapRes.set(r.id, r);
               });
               setLocalList(STORAGE_KEYS.RESULTS, Array.from(mapRes.values()));
             }
@@ -3182,16 +2745,13 @@ if (saved) clearExamStateSnapshot();
               cloudLive.forEach(p => {
                 if (!p || !p.id) return;
                 const existing = mapLive.get(p.id);
-                if (!existing || (p.lastActiveMs || 0) > (existing.lastActiveMs || 0)) {
-                  mapLive.set(p.id, p);
-                }
+                if (!existing || (p.lastActiveMs || 0) > (existing.lastActiveMs || 0)) mapLive.set(p.id, p);
               });
               setLocalList(STORAGE_KEYS.LIVE, Array.from(mapLive.values()));
             }
-                       if (data.overrides && typeof data.overrides === 'object') {
+            if (data.overrides && typeof data.overrides === 'object') {
               const localOv = getLocalList(STORAGE_KEYS.OVERRIDES, {});
               setLocalList(STORAGE_KEYS.OVERRIDES, { ...(localOv || {}), ...data.overrides });
-              // Xóa 2 cache để mọi tính toán kế tiếp phản ánh override mới
               invalidateOverrideCache();
               invalidateEvalCache();
             }
@@ -3241,9 +2801,8 @@ if (saved) clearExamStateSnapshot();
       const vFilter = document.getElementById('bankVehicleFilter')?.value || 'all';
       const cFilter = document.getElementById('bankChapterFilter')?.value || '';
       const qSearch = (document.getElementById('bankSearchInput')?.value || '').trim().toLowerCase();
-
       const motoCriticalIds = new Set([19, 20, 21, 22, 24, 26, 27, 28, 30, 32, 34, 35, 47, 48, 52, 53, 206, 215, 254, 260]);
-      
+
       const filtered = QUESTION_BANK.filter(q => {
         if (vFilter === 'moto' && !MOTO_250_IDS.has(Number(q.id))) return false;
         if (vFilter === 'visual' && !q.hasVisual) return false;
@@ -3251,9 +2810,7 @@ if (saved) clearExamStateSnapshot();
         if (qSearch && !String(q.id).includes(qSearch) && !(q.q || '').toLowerCase().includes(qSearch)) return false;
         return true;
       }).map(q => {
-        if (vFilter === 'moto') {
-          return { ...q, critical: motoCriticalIds.has(Number(q.id)) };
-        }
+        if (vFilter === 'moto') return { ...q, critical: motoCriticalIds.has(Number(q.id)) };
         return q;
       });
 
@@ -3262,9 +2819,7 @@ if (saved) clearExamStateSnapshot();
         <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-green-900">
-              ${MOTO_INDEX_MAP.has(Number(q.id)) 
-                ? `Câu Mô tô ${MOTO_INDEX_MAP.get(Number(q.id))} (Gốc #${q.id})` 
-                : `Câu gốc #${q.id} [Chỉ Ô tô]`}
+              ${MOTO_INDEX_MAP.has(Number(q.id)) ? `Câu Mô tô ${MOTO_INDEX_MAP.get(Number(q.id))} (Gốc #${q.id})` : `Câu gốc #${q.id} [Chỉ Ô tô]`}
             </span>
             <div class="flex gap-1">
               ${q.critical ? '<span class="px-1.5 py-0.2 rounded bg-red-600 text-white text-[10px] font-bold">Điểm liệt</span>' : ''}
@@ -3284,7 +2839,7 @@ if (saved) clearExamStateSnapshot();
 
     function resetTo600DefaultBank() {
       localStorage.removeItem(STORAGE_KEYS.CUSTOM_BANK);
-      initQuestionBank(); 
+      initQuestionBank();
       clearPoolCache();
       renderQuestionBankList(); updateHeaderBadges();
       alert('Đã khôi phục ngân hàng 600 câu gốc!');
@@ -3315,49 +2870,59 @@ if (saved) clearExamStateSnapshot();
       initQuestionBank();
       loadSettings();
       switchVehicleType('moto');
-checkForInterruptedExam();  // ← THÊM DÒNG NÀY
+      checkForInterruptedExam();
 
       document.addEventListener('click', (e) => {
         const menu = document.getElementById('adminHiddenContextMenu');
         if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target)) hideAdminParticipantContextMenu();
       });
 
-      let lastBlurTime = 0;
-      let blurPendingTimer = null;
+      // FIX #1 + #2: Chỉ tính blur khi rời > 5 giây
+      const MIN_BLUR_DURATION_MS = 5000;
 
       const scheduleBlurCheck = () => {
         if (blurPendingTimer) clearTimeout(blurPendingTimer);
         blurPendingTimer = setTimeout(() => {
           blurPendingTimer = null;
-          const now = Date.now();
-          if (now - lastBlurTime > 800) {
-            lastBlurTime = now;
+          if (!blurStartTime) return;
+          const duration = Date.now() - blurStartTime;
+          // Chỉ xử lý khi rời > 5s
+          if (duration > MIN_BLUR_DURATION_MS) {
             handleVisibilityOrBlur();
           }
         }, 500);
       };
 
       const cancelBlurCheck = () => {
-        if (blurPendingTimer) {
-          clearTimeout(blurPendingTimer);
-          blurPendingTimer = null;
-        }
+        if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
+        blurStartTime = 0;
       };
 
       window.addEventListener('blur', () => {
         if (!examState.active || examState.submitted) return;
-        scheduleBlurCheck();
+        blurStartTime = Date.now();
       });
 
       window.addEventListener('focus', () => {
-        cancelBlurCheck();
+        if (!blurStartTime) { cancelBlurCheck(); return; }
+        const duration = Date.now() - blurStartTime;
+        if (duration > MIN_BLUR_DURATION_MS) {
+          handleVisibilityOrBlur();
+        }
+        blurStartTime = 0;
+        if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
       });
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
-          if (examState.active && !examState.submitted) scheduleBlurCheck();
+          if (examState.active && !examState.submitted) blurStartTime = Date.now();
         } else {
-          cancelBlurCheck();
+          if (blurStartTime) {
+            const duration = Date.now() - blurStartTime;
+            if (duration > MIN_BLUR_DURATION_MS) handleVisibilityOrBlur();
+            blurStartTime = 0;
+          }
+          if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
         }
       });
 
@@ -3369,11 +2934,7 @@ checkForInterruptedExam();  // ← THÊM DÒNG NÀY
       window.addEventListener('keydown', (e) => {
         const isAdminOpen = !document.getElementById('screenAdmin').classList.contains('hidden');
         if (isAdminOpen) return;
-        if (
-          e.key === 'F12' ||
-          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
-          (e.ctrlKey && e.key.toUpperCase() === 'U')
-        ) {
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
           e.preventDefault();
           return false;
         }
@@ -3399,16 +2960,16 @@ checkForInterruptedExam();  // ← THÊM DÒNG NÀY
 
       syncGateAndRetakeBeforeStart();
       setInterval(() => {
-        if (!examState.active && document.getElementById('screenAdmin').classList.contains('hidden')) {
-          syncGateAndRetakeBeforeStart();
-        }
+        if (!examState.active && document.getElementById('screenAdmin').classList.contains('hidden')) syncGateAndRetakeBeforeStart();
       }, 8000);
 
-      // ===== CẢNH BÁO KHI CỐ TÌNH TẢI LẠI TRANG (F5) HOẶC ĐÓNG TAB =====
+      // FIX #3: beforeunload — set isUnloading để bỏ qua blur
       window.addEventListener('beforeunload', (e) => {
         if (examState.active && !examState.submitted) {
+          isUnloading = true;
           e.preventDefault();
           e.returnValue = 'CẢNH BÁO: Đồng chí đang làm bài thi. Nếu tải lại trang hoặc đóng tab, bài thi sẽ bị HỦY và không được lưu kết quả!';
+          setTimeout(() => { isUnloading = false; }, 2000);
           return e.returnValue;
         }
       });
