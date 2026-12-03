@@ -22,6 +22,17 @@
     .oto-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes adminPopIn {
+      0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes adminPulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      50% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+    }
+    .admin-alert-pop { animation: adminPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .admin-violation-glow { animation: adminPopIn 0.35s ease-out forwards, adminPulseBorder 1.2s infinite; }
     @media print {
       header, #mobileExamNav, .no-print { display: none !important; }
       body { background: #fff; }
@@ -142,8 +153,8 @@
               </datalist>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" id="lblExamModeSelect">Lựa chọn bộ đề</label>
-              <select id="inpExamMode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-green-700 outline-none text-sm font-semibold bg-slate-50"></select>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Hình thức ra đề</label>
+              <p id="examModeInfo" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50"></p>
             </div>
           </div>
           <div id="registerBlockAlert" class="hidden p-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs font-semibold"></div>
@@ -313,6 +324,9 @@
           </button>
           <button onclick="exportResultsCSV()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-bold uppercase">
             <i class="fa-solid fa-file-excel mr-1"></i> Xuất Excel
+          </button>
+          <button onclick="toggleAdminBigAlerts()" id="btnToggleBigAlerts" class="px-3 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold uppercase shadow">
+            <i class="fa-solid fa-bell mr-1"></i> Bảng TB: BẬT
           </button>
           <button onclick="closeAdminScreen()" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">Đóng</button>
         </div>
@@ -531,7 +545,7 @@
     </div>
   </nav>
 
-  <!-- FIX #1: Anti-cheat modal - dynamic warning count (X/4) -->
+  <!-- Anti-cheat modal - dynamic warning count (X/4) -->
   <div id="antiCheatWarningModal" class="hidden fixed inset-0 bg-red-950/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-red-600 space-y-4 text-center">
       <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center text-2xl animate-bounce">
@@ -740,6 +754,46 @@
     </div>
   </div>
 
+  <!-- Bảng thông báo lớn giữa màn hình cho Chỉ huy (Gộp thông minh nhiều người) -->
+  <div id="adminBigEventModal" onclick="if(event.target===this) closeAdminBigAlert()" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[90] flex items-center justify-center p-4">
+    <div id="adminBigEventCard" class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-red-600 flex flex-col max-h-[88vh]">
+      <div id="adminBigEventHeader" class="p-5 text-center text-white bg-red-600 relative shrink-0">
+        <div id="adminBigEventCountBadge" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 text-xs font-extrabold">
+          0 quân nhân
+        </div>
+        <div id="adminBigEventIcon" class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center text-3xl mb-2 shadow-inner">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div id="adminBigEventTag" class="inline-block px-3 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold uppercase tracking-widest mb-1">
+          CẢNH BÁO TỨC THỜI
+        </div>
+        <h2 id="adminBigEventTitle" class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide leading-tight">
+          VI PHẠM QUY CHẾ THI!
+        </h2>
+      </div>
+
+      <!-- Chế độ 1 người -->
+      <div id="adminBigEventSingleBody" class="p-6 text-center space-y-4">
+        <div class="space-y-1">
+          <div id="adminBigEventUser" class="text-xl sm:text-2xl font-extrabold text-slate-900">...</div>
+          <div id="adminBigEventUnit" class="text-sm font-bold text-slate-500">...</div>
+        </div>
+        <div id="adminBigEventDetailBox" class="p-4 rounded-2xl bg-red-50 border-2 border-red-200 text-red-900 text-sm sm:text-base font-bold leading-relaxed">
+          ...
+        </div>
+      </div>
+
+      <!-- Chế độ gộp nhiều người cùng lúc -->
+      <div id="adminBigEventListBody" class="hidden p-4 overflow-y-auto flex-1 space-y-2.5 bg-slate-50"></div>
+
+      <div class="p-4 bg-white border-t border-slate-200 flex items-center justify-center gap-3 shrink-0">
+        <button type="button" onclick="closeAdminBigAlert()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition">
+          <i class="fa-solid fa-check mr-1.5"></i> Đã nắm (<span id="adminBigEventCountdown">8</span>s)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_FIREBASE_URL = 'https://tracnghiem-7f8c4-default-rtdb.firebaseio.com';
 
@@ -844,7 +898,6 @@
     let touchPressTimer = null;
     let ctxMenuJustOpened = false;
 
-    // FIX #1 & #3: Biến toàn cục cho blur detection
     let blurStartTime = 0;
     let isUnloading = false;
     let blurPendingTimer = null;
@@ -1032,7 +1085,6 @@
       }).catch(() => { prompt('Copy đường link dưới đây gửi cho quân nhân dự thi:', fullLink); });
     }
 
-    // FIX #5: Thêm role vào userKey để tránh trùng tên
     function makeUserKey(name, unit, vehicleType, role) {
       const raw = `${(name || '').trim().toLowerCase()}|${(unit || '').trim().toLowerCase()}|${(role || '').trim().toLowerCase()}|${vehicleType || 'moto'}|s${appSettings.sessionNumber}`;
       let hash = 0;
@@ -1126,11 +1178,7 @@
         document.getElementById('ruleBoxTitle').textContent = 'Quy chế sát hạch Ô tô (Hạng B, C1, C) & Chống gian lận:';
       }
       document.getElementById('ruleBoxList').innerHTML = cfg.rules.map(r => `<li>${r}</li>`).join('');
-      const sel = document.getElementById('inpExamMode');
-      let html = `<option value="random">Đề ngẫu nhiên chuẩn Bộ CA (${cfg.totalQuestions} câu)</option>`;
-      const maxSet = currentVehicleType === 'moto' ? 10 : 20;
-      for (let i = 1; i <= maxSet; i++) html += `<option value="set_${i}">Bộ đề cố định số ${i} (${cfg.totalQuestions} câu)</option>`;
-      sel.innerHTML = html;
+      document.getElementById('examModeInfo').textContent = `Đề ngẫu nhiên (${cfg.totalQuestions} câu)`;
     }
 
     const _poolCache = { moto: null, oto: null };
@@ -1282,9 +1330,8 @@
         const rank = document.getElementById('inpRank').value.trim();
         const role = document.getElementById('inpRole').value.trim();
         const unit = document.getElementById('inpUnit').value.trim();
-        const examMode = document.getElementById('inpExamMode').value;
+        const examMode = 'random';
 
-        // FIX #5: Truyền role vào makeUserKey
         const userKey = makeUserKey(name, unit, currentVehicleType, role);
         const results = getLocalList(STORAGE_KEYS.RESULTS, []);
         const retakeAllowed = getLocalList(STORAGE_KEYS.RETAKE, {});
@@ -1383,7 +1430,7 @@
       tick();
       examState.timerInterval = setInterval(tick, 1000);
 
-      // FIX #3: Giảm tải tối đa — heartbeat 20-30s tuần tự (1 kết nối/lần), PATCH nhẹ
+      // Tối ưu 50+ máy: heartbeat giãn cách 20-30s tuần tự (1 kết nối/lần), PATCH nhẹ
       const heartbeatMs = 20000 + Math.floor(Math.random() * 10000);
       examState.heartbeatInterval = setInterval(async () => {
         if (!examState.active || examState.submitted) return;
@@ -1427,7 +1474,6 @@
           setTimeout(() => submitExam('kick'), 300);
           handled = true;
         } else if (signal.action === 'warn_stale') {
-          // FIX #2: Chỉ hiện toast cảnh báo, KHÔNG tự nộp bài
           _showAppToast('⚠ Mạng của bạn đang chập chờn. Vui lòng kiểm tra WiFi!', 'warn');
           handled = true;
         }
@@ -1654,7 +1700,6 @@
     }
     function clearExamStateSnapshot() { try { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); } catch (e) {} }
 
-    // FIX #6: KHÔNG cộng warning khi reload; chỉ fail khi warnings >= 3
     function checkForInterruptedExam() {
       try {
         const raw = sessionStorage.getItem('ANGT_ACTIVE_EXAM_SNAPSHOT');
@@ -1663,7 +1708,7 @@
         if (!snapshot || !snapshot.participantId) return;
         if (Date.now() > snapshot.endTimeMs + 60000) { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); return; }
 
-        const willAutoSubmit = (snapshot.warnings || 0) >= 3;
+        const willAutoSubmit = (snapshot.warnings || 0) >= 4;
         if (willAutoSubmit) snapshot.forceViolationSubmit = true;
 
         window._pendingSnapshot = snapshot;
@@ -1681,7 +1726,7 @@
             const warn = modal.querySelector('p.text-red-700');
             const btnResume = modal.querySelector('button.bg-emerald-600');
             if (title) { title.textContent = '⚠ VI PHẠM QUY CHẾ — BÀI THI SẼ BỊ NỘP'; title.className = 'text-base font-extrabold uppercase text-red-700'; }
-            if (desc) desc.innerHTML = `Đồng chí <b>${(snapshot.user?.name || '').replace(/[<>&"']/g, '')}</b> đã đạt ngưỡng cảnh cáo tối đa (3 lần) trước khi tải lại trang.<br>Hệ thống sẽ <b>TỰ ĐỘNG NỘP BÀI</b> ngay khi đồng chí xác nhận.`;
+            if (desc) desc.innerHTML = `Đồng chí <b>${(snapshot.user?.name || '').replace(/[<>&"']/g, '')}</b> đã đạt ngưỡng cảnh cáo tối đa (4 lần) trước khi tải lại trang.<br>Hệ thống sẽ <b>TỰ ĐỘNG NỘP BÀI</b> ngay khi đồng chí xác nhận.`;
             if (warn) warn.classList.add('hidden');
             if (btnResume) { btnResume.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Chấp nhận nộp bài'; btnResume.className = 'flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase shadow'; }
           }
@@ -1748,6 +1793,7 @@
       }
       window._pendingSnapshot = null;
     }
+
     function discardInterruptedExam() {
       if (!confirm('Bạn có chắc muốn HỦY bài thi? Toàn bộ đáp án đã chọn sẽ bị xóa và không được tính điểm!')) return;
       sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT');
@@ -1810,7 +1856,6 @@
       }).join('');
     }
 
-    // FIX #1 & #2: Ngưỡng 4 lần, ân hạn 30s, chỉ trigger qua blur handlers
     function handleVisibilityOrBlur() {
       if (!examState.active || examState.submitted) return;
       if (isUnloading) return;
@@ -1818,9 +1863,8 @@
       if (override.ignoreBlur || override.ignoreViolation) return;
 
       const elapsed = Date.now() - examState.startTimeMs;
-      if (elapsed < 30000) return;
+      if (elapsed < 3000) return;
 
-      // Chống trùng lặp: bỏ qua nếu vừa xử lý trong 2 giây
       const now = Date.now();
       if (now - lastBlurProcessedAt < 2000) return;
       lastBlurProcessedAt = now;
@@ -1834,7 +1878,6 @@
 
       if (examState.warnings <= 3) {
         document.getElementById('examCompleteModal').classList.add('hidden');
-        // FIX #1: Cập nhật số cảnh cáo động
         const countEl = document.getElementById('antiCheatWarningCount');
         const remainEl = document.getElementById('antiCheatWarningRemaining');
         if (countEl) countEl.textContent = examState.warnings;
@@ -1901,6 +1944,9 @@
     function submitExam(reason = 'manual') {
       if (!examState.active || examState.submitted) return;
       clearAutoNextTimer();
+      if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
+      blurStartTime = 0;
+
       examState.submitted = true;
       examState.active = false;
       if (examState.timerInterval) clearInterval(examState.timerInterval);
@@ -1934,7 +1980,10 @@
       showResultScreen(finalRecord);
 
       try {
-        if (!document.getElementById('screenAdmin').classList.contains('hidden')) renderAdminDashboard();
+        if (!document.getElementById('screenAdmin').classList.contains('hidden')) {
+          renderAdminDashboard();
+          detectAdminRealtimeEvents();
+        }
       } catch (e) { console.error('renderAdminDashboard sau khi nộp lỗi:', e); }
     }
 
@@ -2128,7 +2177,6 @@
       renderAdminDashboard();
     }
 
-    // FIX #2: STALE 180s theo đồng hồ máy Chỉ huy, KHÔNG spam warn_stale
     function pruneStaleLiveParticipants() {
       const now = Date.now();
       const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
@@ -2193,6 +2241,292 @@
       }
     }
 
+    // ===== HỆ THỐNG BẢNG THÔNG BÁO LỚN CHO CHỈ HUY (GỘP THÔNG MINH, 0 REQUEST THÊM) =====
+    let adminBigAlertsEnabled = true;
+    let _adminEventBaselineReady = false;
+    let _seenResultIds = new Set();
+    let _seenLiveWarnings = new Map();
+    let _activeAdminAlerts = [];
+    let _adminBigAlertTimer = null;
+    let _adminBigAlertCountdownInt = null;
+
+    function toggleAdminBigAlerts() {
+      adminBigAlertsEnabled = !adminBigAlertsEnabled;
+      const btn = document.getElementById('btnToggleBigAlerts');
+      if (btn) {
+        btn.className = adminBigAlertsEnabled
+          ? 'px-3 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold uppercase shadow'
+          : 'px-3 py-2 rounded-xl bg-slate-600 hover:bg-slate-500 text-slate-200 text-xs font-bold uppercase';
+        btn.innerHTML = adminBigAlertsEnabled
+          ? '<i class="fa-solid fa-bell mr-1"></i> Bảng TB: BẬT'
+          : '<i class="fa-solid fa-bell-slash mr-1"></i> Bảng TB: TẮT';
+      }
+      if (!adminBigAlertsEnabled) clearAllAdminBigAlerts();
+    }
+
+    function playAdminAlertSound(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const playTone = (freq, start, dur, wave = 'sine', vol = 0.2) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+          gain.gain.setValueAtTime(vol, ctx.currentTime + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + start);
+          osc.stop(ctx.currentTime + start + dur);
+        };
+        if (type === 'violation') {
+          playTone(880, 0, 0.16, 'sawtooth', 0.22);
+          playTone(620, 0.18, 0.16, 'sawtooth', 0.22);
+          playTone(880, 0.36, 0.25, 'sawtooth', 0.25);
+        } else if (type === 'warning') {
+          playTone(740, 0, 0.14, 'triangle', 0.2);
+          playTone(740, 0.18, 0.18, 'triangle', 0.2);
+        } else if (type === 'pass') {
+          playTone(523.25, 0, 0.14, 'sine', 0.18);
+          playTone(659.25, 0.11, 0.14, 'sine', 0.18);
+          playTone(783.99, 0.22, 0.16, 'sine', 0.2);
+          playTone(1046.5, 0.34, 0.32, 'sine', 0.22);
+        }
+        setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1200);
+      } catch (_) {}
+    }
+
+    function captureAdminEventBaseline() {
+      const results = getLocalList(STORAGE_KEYS.RESULTS, []);
+      const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
+      _seenResultIds = new Set((Array.isArray(results) ? results : []).filter(r => r && r.id).map(r => r.id));
+      _seenLiveWarnings = new Map();
+      (Array.isArray(liveList) ? liveList : []).forEach(p => {
+        if (p && p.id) _seenLiveWarnings.set(p.id, Number(p.warnings || 0));
+      });
+      _adminEventBaselineReady = true;
+    }
+
+    function detectAdminRealtimeEvents() {
+      const isAdminOpen = !document.getElementById('screenAdmin').classList.contains('hidden');
+      if (!isAdminOpen) return;
+
+      if (!_adminEventBaselineReady) {
+        captureAdminEventBaseline();
+        return;
+      }
+
+      const rawResults = getLocalList(STORAGE_KEYS.RESULTS, []);
+      const safeResults = Array.isArray(rawResults) ? rawResults.filter(r => r && r.id) : [];
+      const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
+      const safeLive = Array.isArray(liveList) ? liveList.filter(p => p && p.id) : [];
+
+      const newBatch = [];
+
+      // 1. Gom các trường hợp đang thi vừa bị tăng cảnh cáo
+      safeLive.forEach(p => {
+        const prevWarn = _seenLiveWarnings.has(p.id) ? _seenLiveWarnings.get(p.id) : 0;
+        const currWarn = Number(p.warnings || 0);
+        if (currWarn > prevWarn) {
+          _seenLiveWarnings.set(p.id, currWarn);
+          if (adminBigAlertsEnabled) {
+            newBatch.push({
+              key: `warn_${p.id}_${currWarn}`,
+              type: 'warning',
+              priority: 2,
+              tag: `CẢNH CÁO LẦN ${currWarn}/4`,
+              title: 'PHÁT HIỆN RỜI MÀN HÌNH THI!',
+              userText: `${p.user?.rank || ''} ${p.user?.name || ''}`.trim(),
+              unitText: `${p.user?.unit || ''} • ${VEHICLE_CONFIG[p.vehicleType || 'moto'].label}`,
+              shortBadge: `Cảnh cáo ${currWarn}/4`,
+              detailHtml: `Thoát màn hình quá 5 giây (Lần <b>${currWarn}/4</b>) • Tiến độ: <b>${p.answeredCount || 0}/${p.totalQuestions || 25} câu</b>.`
+            });
+          }
+        } else if (!_seenLiveWarnings.has(p.id)) {
+          _seenLiveWarnings.set(p.id, currWarn);
+        }
+      });
+
+      // 2. Gom các bài vừa mới nộp
+      safeResults.forEach(raw => {
+        if (_seenResultIds.has(raw.id)) return;
+        _seenResultIds.add(raw.id);
+        if (!adminBigAlertsEnabled) return;
+
+        const r = evaluateSubmissionRecord(raw);
+        const vLabel = VEHICLE_CONFIG[r.vehicleType || 'moto'].label;
+        const fullName = `${r.user?.rank || ''} ${r.user?.name || ''}`.trim();
+
+        if (r.violated) {
+          newBatch.push({
+            key: `viol_${r.id}`,
+            type: 'violation',
+            priority: 1,
+            tag: 'VI PHẠM QUY CHẾ • ĐÃ KHÓA BÀI',
+            title: 'BỊ THU BÀI DO VI PHẠM QUY CHẾ!',
+            userText: fullName,
+            unitText: `${r.user?.unit || ''} • ${vLabel}`,
+            shortBadge: `VI PHẠM (${r.warnings || 4}/4)`,
+            detailHtml: `Rời màn hình quá quy định (<b>${r.warnings || 4}/4 lần</b>) • Đã khóa bài (<b>${r.correctCount}/${r.totalQuestions} câu</b>).`
+          });
+        } else if (r.passed) {
+          newBatch.push({
+            key: `pass_${r.id}`,
+            type: 'pass',
+            priority: 3,
+            tag: 'CHÚC MỪNG HOÀN THÀNH XUẤT SẮC',
+            title: 'CHÚC MỪNG ĐẠT YÊU CẦU!',
+            userText: fullName,
+            unitText: `${r.user?.unit || ''} • ${vLabel}`,
+            shortBadge: `ĐẠT ${r.correctCount}/${r.totalQuestions} (${r.point10}đ)`,
+            detailHtml: `Kết quả: <b class="text-emerald-700">${r.correctCount}/${r.totalQuestions} câu đúng (${r.point10}đ)</b> • TG: <b>${formatDuration(r.usedSec || 0)}</b>`
+          });
+        }
+      });
+
+      if (newBatch.length > 0) {
+        pushAdminBigAlertBatch(newBatch);
+      }
+    }
+
+    function pushAdminBigAlertBatch(newItems) {
+      const existingKeys = new Set(_activeAdminAlerts.map(x => x.key));
+      newItems.forEach(item => {
+        if (!existingKeys.has(item.key)) _activeAdminAlerts.push(item);
+      });
+      _activeAdminAlerts.sort((a, b) => (a.priority || 9) - (b.priority || 9));
+      renderAdminBigAlertModal();
+    }
+
+    function renderAdminBigAlertModal() {
+      const modal = document.getElementById('adminBigEventModal');
+      if (!_activeAdminAlerts.length) {
+        modal.classList.add('hidden');
+        return;
+      }
+
+      const card = document.getElementById('adminBigEventCard');
+      const header = document.getElementById('adminBigEventHeader');
+      const icon = document.getElementById('adminBigEventIcon');
+      const tag = document.getElementById('adminBigEventTag');
+      const title = document.getElementById('adminBigEventTitle');
+      const countBadge = document.getElementById('adminBigEventCountBadge');
+      const singleBody = document.getElementById('adminBigEventSingleBody');
+      const listBody = document.getElementById('adminBigEventListBody');
+
+      const violCount = _activeAdminAlerts.filter(x => x.type === 'violation').length;
+      const warnCount = _activeAdminAlerts.filter(x => x.type === 'warning').length;
+      const passCount = _activeAdminAlerts.filter(x => x.type === 'pass').length;
+      const topType = violCount > 0 ? 'violation' : (warnCount > 0 ? 'warning' : 'pass');
+
+      card.classList.remove('admin-alert-pop', 'admin-violation-glow');
+      void card.offsetWidth;
+
+      if (topType === 'violation') {
+        card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-red-600 flex flex-col max-h-[88vh] admin-violation-glow';
+        header.className = 'p-5 text-center text-white bg-gradient-to-br from-red-700 via-red-600 to-rose-700 relative shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-ban animate-bounce"></i>';
+      } else if (topType === 'warning') {
+        card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-amber-500 flex flex-col max-h-[88vh] admin-alert-pop';
+        header.className = 'p-5 text-center text-white bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 relative shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation animate-bounce"></i>';
+      } else {
+        card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-emerald-500 flex flex-col max-h-[88vh] admin-alert-pop';
+        header.className = 'p-5 text-center text-white military-gradient relative shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-trophy text-amber-300 animate-bounce"></i>';
+      }
+
+      if (_activeAdminAlerts.length === 1) {
+        const item = _activeAdminAlerts[0];
+        countBadge.classList.add('hidden');
+        singleBody.classList.remove('hidden');
+        listBody.classList.add('hidden');
+
+        tag.textContent = item.tag;
+        title.textContent = item.title;
+        document.getElementById('adminBigEventUser').textContent = item.userText;
+        document.getElementById('adminBigEventUnit').textContent = item.unitText;
+        const detailBox = document.getElementById('adminBigEventDetailBox');
+        detailBox.className = item.type === 'violation'
+          ? 'p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-sm sm:text-base font-bold leading-relaxed'
+          : (item.type === 'warning'
+            ? 'p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-sm sm:text-base font-bold leading-relaxed'
+            : 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 text-sm sm:text-base font-semibold leading-relaxed');
+        detailBox.innerHTML = item.detailHtml;
+      } else {
+        singleBody.classList.add('hidden');
+        listBody.classList.remove('hidden');
+        countBadge.classList.remove('hidden');
+        countBadge.textContent = `${_activeAdminAlerts.length} quân nhân`;
+
+        const summaryParts = [];
+        if (violCount) summaryParts.push(`${violCount} vi phạm`);
+        if (warnCount) summaryParts.push(`${warnCount} cảnh cáo`);
+        if (passCount) summaryParts.push(`${passCount} đạt`);
+        tag.textContent = `TỔNG HỢP TỨC THỜI: ${summaryParts.join(' • ').toUpperCase()}`;
+
+        if (violCount > 0) title.textContent = `PHÁT HIỆN ${violCount + warnCount} TRƯỜNG HỢP VI PHẠM / CẢNH CÁO!`;
+        else if (warnCount > 0) title.textContent = `CẢNH CÁO ${warnCount} QUÂN NHÂN RỜI MÀN HÌNH!`;
+        else title.textContent = `CHÚC MỪNG ${passCount} QUÂN NHÂN ĐẠT YÊU CẦU!`;
+
+        listBody.innerHTML = _activeAdminAlerts.map(item => {
+          const rowCls = item.type === 'violation'
+            ? 'bg-red-50 border-red-300'
+            : (item.type === 'warning' ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-300');
+          const badgeCls = item.type === 'violation'
+            ? 'bg-red-600 text-white'
+            : (item.type === 'warning' ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600 text-white');
+          const rowIcon = item.type === 'violation'
+            ? '<i class="fa-solid fa-ban text-red-600"></i>'
+            : (item.type === 'warning' ? '<i class="fa-solid fa-triangle-exclamation text-amber-600"></i>' : '<i class="fa-solid fa-trophy text-emerald-600"></i>');
+          return `
+            <div class="p-3.5 rounded-2xl border-2 ${rowCls} flex items-start justify-between gap-3 text-left">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${rowIcon}
+                  <span class="font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(item.userText)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${badgeCls}">${escapeHtml(item.shortBadge)}</span>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mt-0.5">${escapeHtml(item.unitText)}</div>
+                <div class="text-xs text-slate-800 mt-1">${item.detailHtml}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      modal.classList.remove('hidden');
+      playAdminAlertSound(topType);
+
+      if (_adminBigAlertTimer) clearTimeout(_adminBigAlertTimer);
+      if (_adminBigAlertCountdownInt) clearInterval(_adminBigAlertCountdownInt);
+
+      let secLeft = _activeAdminAlerts.length > 1 ? 10 : (topType === 'violation' ? 9 : 6);
+      const cdEl = document.getElementById('adminBigEventCountdown');
+      if (cdEl) cdEl.textContent = secLeft;
+
+      _adminBigAlertCountdownInt = setInterval(() => {
+        secLeft--;
+        if (cdEl && secLeft >= 0) cdEl.textContent = secLeft;
+      }, 1000);
+
+      _adminBigAlertTimer = setTimeout(() => {
+        closeAdminBigAlert();
+      }, secLeft * 1000);
+    }
+
+    function closeAdminBigAlert() {
+      if (_adminBigAlertTimer) { clearTimeout(_adminBigAlertTimer); _adminBigAlertTimer = null; }
+      if (_adminBigAlertCountdownInt) { clearInterval(_adminBigAlertCountdownInt); _adminBigAlertCountdownInt = null; }
+      _activeAdminAlerts = [];
+      document.getElementById('adminBigEventModal').classList.add('hidden');
+    }
+
+    function clearAllAdminBigAlerts() {
+      closeAdminBigAlert();
+    }
+
     function openAdminScreen() {
       ['screenRegister', 'screenExam', 'screenResult', 'mobileExamNav'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('screenAdmin').classList.remove('hidden');
@@ -2210,6 +2544,8 @@
       _adminPollCount = 0;
       _adminPullInFlight = false;
       _liveWatchMap.clear();
+      _adminEventBaselineReady = false;
+      clearAllAdminBigAlerts();
       updateHeaderBadges();
       forcePullCloudData(false);
       renderQuestionBankList();
@@ -2228,6 +2564,7 @@
 
     function closeAdminScreen() {
       if (adminSyncInterval) clearInterval(adminSyncInterval);
+      clearAllAdminBigAlerts();
       document.getElementById('screenAdmin').classList.add('hidden');
       if (examState.active && !examState.submitted) {
         document.getElementById('screenExam').classList.remove('hidden');
@@ -2281,7 +2618,6 @@
           liveBox.innerHTML = safeLive.map(p => {
             const isStale = p.lastActiveMs && (now - p.lastActiveMs > 45000);
             const remSec = Math.max(0, Math.ceil(((p.endTimeMs || now) - now) / 1000));
-            const ov = getUserOverride(p.userKey);
             const safePid = escapeAttr(p.id);
             const safeUKey = escapeAttr(p.userKey);
             return `
@@ -2954,6 +3290,7 @@
       const base = getFirebaseBase();
       if (!base) {
         renderAdminDashboard();
+        detectAdminRealtimeEvents();
         if (showToast) {
           alert('Đã làm mới dữ liệu trên máy này!\n\n(Nếu muốn nhận bài từ điện thoại của các chiến sĩ khác, đồng chí hãy dán Firebase Database URL ở tab "Cấu hình Kho Ảnh & Cloud" rồi bấm Copy Link gửi cho chiến sĩ).');
         }
@@ -3045,6 +3382,7 @@
         }
       } catch (e) { console.warn('forcePullCloudData', e); }
       renderAdminDashboard();
+      detectAdminRealtimeEvents();
       if (showToast) alert('Đã đồng bộ dữ liệu Cloud + Máy cục bộ thành công!');
     }
 
@@ -3082,13 +3420,11 @@
         nextList.push(hydrated);
       });
 
-      // Keep own active session if still within initial sync window
       if (examState.active && !examState.submitted && examState.participantId && !cloudIds.has(examState.participantId)) {
         const ownLocal = localById.get(examState.participantId);
         if (ownLocal) nextList.push(ownLocal);
       }
 
-      // Clean watch entries for participants no longer in cloudLive
       for (const key of Array.from(_liveWatchMap.keys())) {
         if (!cloudIds.has(key)) _liveWatchMap.delete(key);
       }
@@ -3211,53 +3547,40 @@
         if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target)) hideAdminParticipantContextMenu();
       });
 
-      // FIX #1 + #2: Chỉ tính blur khi rời > 5 giây
       const MIN_BLUR_DURATION_MS = 5000;
 
-      const scheduleBlurCheck = () => {
-        if (blurPendingTimer) clearTimeout(blurPendingTimer);
-        blurPendingTimer = setTimeout(() => {
-          blurPendingTimer = null;
-          if (!blurStartTime) return;
-          const duration = Date.now() - blurStartTime;
-          // Chỉ xử lý khi rời > 5s
-          if (duration > MIN_BLUR_DURATION_MS) {
-            handleVisibilityOrBlur();
-          }
-        }, 500);
-      };
-
-      const cancelBlurCheck = () => {
-        if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
-        blurStartTime = 0;
-      };
-
-      window.addEventListener('blur', () => {
+      const startBlurWatch = () => {
         if (!examState.active || examState.submitted) return;
-        blurStartTime = Date.now();
-      });
-
-      window.addEventListener('focus', () => {
-        if (!blurStartTime) { cancelBlurCheck(); return; }
-        const duration = Date.now() - blurStartTime;
-        if (duration > MIN_BLUR_DURATION_MS) {
-          handleVisibilityOrBlur();
+        if (!blurStartTime) blurStartTime = Date.now();
+        if (!blurPendingTimer) {
+          blurPendingTimer = setTimeout(() => {
+            blurPendingTimer = null;
+            if (blurStartTime && examState.active && !examState.submitted) {
+              const duration = Date.now() - blurStartTime;
+              if (duration > MIN_BLUR_DURATION_MS) {
+                blurStartTime = 0;
+                handleVisibilityOrBlur();
+              }
+            }
+          }, MIN_BLUR_DURATION_MS + 1000);
         }
-        blurStartTime = 0;
+      };
+
+      const stopBlurWatch = () => {
         if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
-      });
+        if (blurStartTime) {
+          const duration = Date.now() - blurStartTime;
+          blurStartTime = 0;
+          if (duration > MIN_BLUR_DURATION_MS) handleVisibilityOrBlur();
+        }
+      };
+
+      window.addEventListener('blur', startBlurWatch);
+      window.addEventListener('focus', stopBlurWatch);
 
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          if (examState.active && !examState.submitted) blurStartTime = Date.now();
-        } else {
-          if (blurStartTime) {
-            const duration = Date.now() - blurStartTime;
-            if (duration > MIN_BLUR_DURATION_MS) handleVisibilityOrBlur();
-            blurStartTime = 0;
-          }
-          if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
-        }
+        if (document.hidden) startBlurWatch();
+        else stopBlurWatch();
       });
 
       document.addEventListener('contextmenu', (e) => {
@@ -3268,7 +3591,12 @@
       window.addEventListener('keydown', (e) => {
         const isAdminOpen = !document.getElementById('screenAdmin').classList.contains('hidden');
         if (isAdminOpen) return;
-        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+        const k = e.key.toUpperCase();
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) ||
+          (e.ctrlKey && ['U', 'C', 'P', 'S'].includes(k))
+        ) {
           e.preventDefault();
           return false;
         }
@@ -3277,7 +3605,10 @@
       window.addEventListener('storage', (e) => {
         if ([STORAGE_KEYS.RESULTS, STORAGE_KEYS.LIVE, STORAGE_KEYS.OVERRIDES, STORAGE_KEYS.SETTINGS].includes(e.key)) {
           loadSettings();
-          if (!document.getElementById('screenAdmin').classList.contains('hidden')) renderAdminDashboard();
+          if (!document.getElementById('screenAdmin').classList.contains('hidden')) {
+            renderAdminDashboard();
+            detectAdminRealtimeEvents();
+          }
         }
       });
 
@@ -3306,7 +3637,6 @@
         }
       }, idleSyncMs);
 
-      // FIX #3: beforeunload — set isUnloading để bỏ qua blur
       window.addEventListener('beforeunload', (e) => {
         if (examState.active && !examState.submitted) {
           isUnloading = true;
