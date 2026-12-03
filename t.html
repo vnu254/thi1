@@ -3477,9 +3477,8 @@ window.addEventListener('resize', () => {
     _showAppToast('⚠ Nghi vấn chia đôi màn hình! Hãy phóng to toàn màn hình để tiếp tục thi.', 'error');
   } else {
     setExamPrivacyBlur(false);
-    // Vẽ lại canvas câu hỏi theo kích thước mới
-    const q = examState.questions[examState.currentIndex];
-    if (q) renderQuestionTextAsCanvas(q.q);
+   // Vẽ lại canvas câu hỏi & đáp án theo kích thước mới
+    protectQuestionAndOptionsDOM();
   }
 });
 
@@ -3495,8 +3494,7 @@ const _origRenderCurrentQuestion = renderCurrentQuestion;
 renderCurrentQuestion = function() {
   _origRenderCurrentQuestion();
   if (examState.active && !examState.submitted) {
-    const q = examState.questions[examState.currentIndex];
-    if (q) renderQuestionTextAsCanvas(q.q);
+    protectQuestionAndOptionsDOM();
     updateExamWatermark();
   }
 };
