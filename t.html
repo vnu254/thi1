@@ -3376,21 +3376,15 @@ function setExamPrivacyBlur(isBlurred) {
   document.body.classList.toggle('exam-blurred', isBlurred);
 }
 
-// 3. Chống AI Extension đọc DOM bằng cách vẽ câu hỏi lên Canvas
-function renderQuestionTextAsCanvas(text) {
-  const qEl = document.getElementById('qText');
-  if (!qEl || !text) return;
-  const maxWidth = Math.min(qEl.parentElement?.clientWidth - 20 || 640, 820);
-  const fontSize = window.innerWidth < 640 ? 16 : 18;
+// 3. Chống AI Extension đọc DOM bằng cách vẽ cả câu hỏi và 4 đáp án lên Canvas
+function textToCanvasElement(text, maxWidth, fontSize = 14, fontWeight = '600', color = '#1e293b') {
   const lineHeight = fontSize * 1.45;
-
   const canvas = document.createElement('canvas');
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const ctx = canvas.getContext('2d');
-  ctx.font = `700 ${fontSize}px Inter, -apple-system, sans-serif`;
+  ctx.font = `${fontWeight} ${fontSize}px Inter, -apple-system, sans-serif`;
 
-  // Tự động xuống dòng
-  const words = text.split(' ');
+  const words = String(text || '').split(' ');
   const lines = [];
   let currentLine = '';
   for (const w of words) {
@@ -3404,21 +3398,52 @@ function renderQuestionTextAsCanvas(text) {
   }
   if (currentLine) lines.push(currentLine);
 
-  const height = Math.max(lineHeight, lines.length * lineHeight + 8);
+  const height = Math.max(lineHeight, lines.length * lineHeight + 4);
   canvas.width = maxWidth * dpr;
   canvas.height = height * dpr;
   canvas.style.width = maxWidth + 'px';
   canvas.style.height = height + 'px';
-  canvas.className = 'max-w-full block select-none';
+  canvas.className = 'max-w-full block select-none pointer-events-none';
 
   ctx.scale(dpr, dpr);
-  ctx.font = `700 ${fontSize}px Inter, -apple-system, sans-serif`;
-  ctx.fillStyle = '#0f172a';
+  ctx.font = `${fontWeight} ${fontSize}px Inter, -apple-system, sans-serif`;
+  ctx.fillStyle = color;
   ctx.textBaseline = 'top';
   lines.forEach((line, idx) => ctx.fillText(line, 0, idx * lineHeight + 2));
+  return canvas;
+}
 
-  qEl.innerHTML = '';
-  qEl.appendChild(canvas);
+function protectQuestionAndOptionsDOM() {
+  if (!examState.active || examState.submitted) return;
+  const q = examState.questions[examState.currentIndex];
+  if (!q) return;
+
+  const qEl = document.getElementById('qText');
+  if (qEl) {
+    const maxW = Math.min((qEl.parentElement?.clientWidth || 640) - 20, 820);
+    const fSize = window.innerWidth < 640 ? 16 : 18;
+    qEl.innerHTML = '';
+    qEl.appendChild(textToCanvasElement(q.q, maxW, fSize, '700', '#0f172a'));
+  }
+
+  const optBtns = document.querySelectorAll('#qOptionsList > button');
+  const selectedAns = examState.answers[q.id];
+  optBtns.forEach((btn, idx) => {
+    const textSpan = btn.querySelector('span.flex-1');
+    if (!textSpan || !q.options?.[idx]) return;
+    const isSelected = Number(selectedAns) === idx;
+    const maxW = Math.max(180, (btn.clientWidth || 500) - 70);
+    textSpan.innerHTML = '';
+    textSpan.appendChild(
+      textToCanvasElement(
+        q.options[idx],
+        maxW,
+        14,
+        isSelected ? '700' : '500',
+        isSelected ? '#052e16' : '#1e293b'
+      )
+    );
+  });
 }
 
 // 4. Bắt phím chụp màn hình, in trang, lưu trang
