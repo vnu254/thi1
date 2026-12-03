@@ -754,46 +754,42 @@
     </div>
   </div>
 
-  <!-- Bảng thông báo lớn giữa màn hình cho Chỉ huy -->
+  <!-- Bảng thông báo lớn giữa màn hình cho Chỉ huy (Gộp thông minh nhiều người) -->
   <div id="adminBigEventModal" onclick="if(event.target===this) closeAdminBigAlert()" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[90] flex items-center justify-center p-4">
-    <div id="adminBigEventCard" class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-4 border-red-600">
-      <div id="adminBigEventHeader" class="p-6 text-center text-white bg-red-600 relative">
-        <div id="adminBigEventQueueBadge" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/30 text-[11px] font-extrabold">
-          Còn 1 thông báo
+    <div id="adminBigEventCard" class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-red-600 flex flex-col max-h-[88vh]">
+      <div id="adminBigEventHeader" class="p-5 text-center text-white bg-red-600 relative shrink-0">
+        <div id="adminBigEventCountBadge" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 text-xs font-extrabold">
+          0 quân nhân
         </div>
-        <div id="adminBigEventIcon" class="w-20 h-20 rounded-full bg-white/20 mx-auto flex items-center justify-center text-4xl mb-3 shadow-inner">
+        <div id="adminBigEventIcon" class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center text-3xl mb-2 shadow-inner">
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
-        <div id="adminBigEventTag" class="inline-block px-3 py-1 rounded-full bg-black/25 text-xs font-extrabold uppercase tracking-widest mb-1.5">
+        <div id="adminBigEventTag" class="inline-block px-3 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold uppercase tracking-widest mb-1">
           CẢNH BÁO TỨC THỜI
         </div>
-        <h2 id="adminBigEventTitle" class="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide leading-tight">
+        <h2 id="adminBigEventTitle" class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide leading-tight">
           VI PHẠM QUY CHẾ THI!
         </h2>
       </div>
 
-      <div class="p-6 text-center space-y-4">
+      <!-- Chế độ 1 người -->
+      <div id="adminBigEventSingleBody" class="p-6 text-center space-y-4">
         <div class="space-y-1">
-          <div id="adminBigEventUser" class="text-xl sm:text-2xl font-extrabold text-slate-900">
-            Trung sĩ Nguyễn Văn A
-          </div>
-          <div id="adminBigEventUnit" class="text-sm font-bold text-slate-500">
-            Tiểu đoàn 1 • Xe Mô Tô (25 câu)
-          </div>
+          <div id="adminBigEventUser" class="text-xl sm:text-2xl font-extrabold text-slate-900">...</div>
+          <div id="adminBigEventUnit" class="text-sm font-bold text-slate-500">...</div>
         </div>
-
         <div id="adminBigEventDetailBox" class="p-4 rounded-2xl bg-red-50 border-2 border-red-200 text-red-900 text-sm sm:text-base font-bold leading-relaxed">
-          Nội dung chi tiết...
+          ...
         </div>
+      </div>
 
-        <div class="flex items-center justify-center gap-3 pt-1">
-          <button type="button" onclick="closeAdminBigAlert()" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition">
-            <i class="fa-solid fa-check mr-1.5"></i> Đã nắm (<span id="adminBigEventCountdown">6</span>s)
-          </button>
-          <button type="button" id="btnAdminBigSkipAll" onclick="clearAllAdminBigAlerts()" class="hidden px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs uppercase">
-            Bỏ qua tất cả
-          </button>
-        </div>
+      <!-- Chế độ gộp nhiều người cùng lúc -->
+      <div id="adminBigEventListBody" class="hidden p-4 overflow-y-auto flex-1 space-y-2.5 bg-slate-50"></div>
+
+      <div class="p-4 bg-white border-t border-slate-200 flex items-center justify-center gap-3 shrink-0">
+        <button type="button" onclick="closeAdminBigAlert()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition">
+          <i class="fa-solid fa-check mr-1.5"></i> Đã nắm (<span id="adminBigEventCountdown">8</span>s)
+        </button>
       </div>
     </div>
   </div>
@@ -1716,7 +1712,7 @@
         if (!snapshot || !snapshot.participantId) return;
         if (Date.now() > snapshot.endTimeMs + 60000) { sessionStorage.removeItem('ANGT_ACTIVE_EXAM_SNAPSHOT'); return; }
 
-        const willAutoSubmit = (snapshot.warnings || 0) >= 3;
+        const willAutoSubmit = (snapshot.warnings || 0) >= 4;
         if (willAutoSubmit) snapshot.forceViolationSubmit = true;
 
         window._pendingSnapshot = snapshot;
@@ -1734,7 +1730,7 @@
             const warn = modal.querySelector('p.text-red-700');
             const btnResume = modal.querySelector('button.bg-emerald-600');
             if (title) { title.textContent = '⚠ VI PHẠM QUY CHẾ — BÀI THI SẼ BỊ NỘP'; title.className = 'text-base font-extrabold uppercase text-red-700'; }
-            if (desc) desc.innerHTML = `Đồng chí <b>${(snapshot.user?.name || '').replace(/[<>&"']/g, '')}</b> đã đạt ngưỡng cảnh cáo tối đa (3 lần) trước khi tải lại trang.<br>Hệ thống sẽ <b>TỰ ĐỘNG NỘP BÀI</b> ngay khi đồng chí xác nhận.`;
+            if (desc) desc.innerHTML = `Đồng chí <b>${(snapshot.user?.name || '').replace(/[<>&"']/g, '')}</b> đã đạt ngưỡng cảnh cáo tối đa (4 lần) trước khi tải lại trang.<br>Hệ thống sẽ <b>TỰ ĐỘNG NỘP BÀI</b> ngay khi đồng chí xác nhận.`;
             if (warn) warn.classList.add('hidden');
             if (btnResume) { btnResume.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Chấp nhận nộp bài'; btnResume.className = 'flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase shadow'; }
           }
@@ -1871,7 +1867,7 @@
       if (override.ignoreBlur || override.ignoreViolation) return;
 
       const elapsed = Date.now() - examState.startTimeMs;
-      if (elapsed < 30000) return;
+      if (elapsed < 3000) return;
 
       const now = Date.now();
       if (now - lastBlurProcessedAt < 2000) return;
@@ -1952,6 +1948,9 @@
     function submitExam(reason = 'manual') {
       if (!examState.active || examState.submitted) return;
       clearAutoNextTimer();
+      if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
+      blurStartTime = 0;
+
       examState.submitted = true;
       examState.active = false;
       if (examState.timerInterval) clearInterval(examState.timerInterval);
@@ -2246,13 +2245,12 @@
       }
     }
 
-    // ===== HỆ THỐNG BẢNG THÔNG BÁO LỚN CHO CHỈ HUY (0 REQUEST THÊM) =====
+    // ===== HỆ THỐNG BẢNG THÔNG BÁO LỚN CHO CHỈ HUY (GỘP THÔNG MINH, 0 REQUEST THÊM) =====
     let adminBigAlertsEnabled = true;
     let _adminEventBaselineReady = false;
     let _seenResultIds = new Set();
     let _seenLiveWarnings = new Map();
-    let _adminBigAlertQueue = [];
-    let _adminBigAlertShowing = false;
+    let _activeAdminAlerts = [];
     let _adminBigAlertTimer = null;
     let _adminBigAlertCountdownInt = null;
 
@@ -2329,21 +2327,25 @@
       const liveList = getLocalList(STORAGE_KEYS.LIVE, []);
       const safeLive = Array.isArray(liveList) ? liveList.filter(p => p && p.id) : [];
 
+      const newBatch = [];
+
+      // 1. Gom các trường hợp đang thi vừa bị tăng cảnh cáo
       safeLive.forEach(p => {
         const prevWarn = _seenLiveWarnings.has(p.id) ? _seenLiveWarnings.get(p.id) : 0;
         const currWarn = Number(p.warnings || 0);
         if (currWarn > prevWarn) {
           _seenLiveWarnings.set(p.id, currWarn);
           if (adminBigAlertsEnabled) {
-            enqueueAdminBigAlert({
+            newBatch.push({
+              key: `warn_${p.id}_${currWarn}`,
               type: 'warning',
               priority: 2,
               tag: `CẢNH CÁO LẦN ${currWarn}/4`,
               title: 'PHÁT HIỆN RỜI MÀN HÌNH THI!',
               userText: `${p.user?.rank || ''} ${p.user?.name || ''}`.trim(),
               unitText: `${p.user?.unit || ''} • ${VEHICLE_CONFIG[p.vehicleType || 'moto'].label}`,
-              detailHtml: `Đồng chí vừa thoát khỏi màn hình làm bài quá 5 giây (Lần cảnh cáo <b>${currWarn}/4</b>).<br>Tiến độ hiện tại: <b>${p.answeredCount || 0}/${p.totalQuestions || 25} câu</b>.`,
-              autoCloseSec: 7
+              shortBadge: `Cảnh cáo ${currWarn}/4`,
+              detailHtml: `Thoát màn hình quá 5 giây (Lần <b>${currWarn}/4</b>) • Tiến độ: <b>${p.answeredCount || 0}/${p.totalQuestions || 25} câu</b>.`
             });
           }
         } else if (!_seenLiveWarnings.has(p.id)) {
@@ -2351,6 +2353,7 @@
         }
       });
 
+      // 2. Gom các bài vừa mới nộp
       safeResults.forEach(raw => {
         if (_seenResultIds.has(raw.id)) return;
         _seenResultIds.add(raw.id);
@@ -2361,109 +2364,149 @@
         const fullName = `${r.user?.rank || ''} ${r.user?.name || ''}`.trim();
 
         if (r.violated) {
-          enqueueAdminBigAlert({
+          newBatch.push({
+            key: `viol_${r.id}`,
             type: 'violation',
             priority: 1,
             tag: 'VI PHẠM QUY CHẾ • ĐÃ KHÓA BÀI',
             title: 'BỊ THU BÀI DO VI PHẠM QUY CHẾ!',
             userText: fullName,
             unitText: `${r.user?.unit || ''} • ${vLabel}`,
-            detailHtml: `Rời khỏi màn hình vượt quá quy định (<b>${r.warnings || 4}/4 lần</b>).<br>Hệ thống đã tự động khóa bài và ghi nhận <b>KHÔNG ĐẠT</b> (${r.correctCount}/${r.totalQuestions} câu).`,
-            autoCloseSec: 9
+            shortBadge: `VI PHẠM (${r.warnings || 4}/4)`,
+            detailHtml: `Rời màn hình quá quy định (<b>${r.warnings || 4}/4 lần</b>) • Đã khóa bài (<b>${r.correctCount}/${r.totalQuestions} câu</b>).`
           });
         } else if (r.passed) {
-          enqueueAdminBigAlert({
+          newBatch.push({
+            key: `pass_${r.id}`,
             type: 'pass',
             priority: 3,
             tag: 'CHÚC MỪNG HOÀN THÀNH XUẤT SẮC',
             title: 'CHÚC MỪNG ĐẠT YÊU CẦU!',
             userText: fullName,
             unitText: `${r.user?.unit || ''} • ${vLabel}`,
-            detailHtml: `Kết quả: <span class="text-xl font-extrabold text-emerald-700">${r.correctCount}/${r.totalQuestions} câu đúng</span> (<b>${r.point10} điểm</b>)<br>Thời gian làm bài: <b>${formatDuration(r.usedSec || 0)}</b> • Câu điểm liệt: <b>An toàn</b>`,
-            autoCloseSec: 6
+            shortBadge: `ĐẠT ${r.correctCount}/${r.totalQuestions} (${r.point10}đ)`,
+            detailHtml: `Kết quả: <b class="text-emerald-700">${r.correctCount}/${r.totalQuestions} câu đúng (${r.point10}đ)</b> • TG: <b>${formatDuration(r.usedSec || 0)}</b>`
           });
         }
       });
-    }
 
-    function enqueueAdminBigAlert(item) {
-      _adminBigAlertQueue.push(item);
-      _adminBigAlertQueue.sort((a, b) => (a.priority || 9) - (b.priority || 9));
-      if (!_adminBigAlertShowing) {
-        showNextAdminBigAlert();
-      } else {
-        updateAdminBigAlertQueueBadge();
+      if (newBatch.length > 0) {
+        pushAdminBigAlertBatch(newBatch);
       }
     }
 
-    function updateAdminBigAlertQueueBadge() {
-      const badge = document.getElementById('adminBigEventQueueBadge');
-      const skipBtn = document.getElementById('btnAdminBigSkipAll');
-      if (!badge || !skipBtn) return;
-      if (_adminBigAlertQueue.length > 0) {
-        badge.textContent = `Còn ${_adminBigAlertQueue.length} thông báo chờ`;
-        badge.classList.remove('hidden');
-        skipBtn.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-        skipBtn.classList.add('hidden');
-      }
+    function pushAdminBigAlertBatch(newItems) {
+      const existingKeys = new Set(_activeAdminAlerts.map(x => x.key));
+      newItems.forEach(item => {
+        if (!existingKeys.has(item.key)) _activeAdminAlerts.push(item);
+      });
+      _activeAdminAlerts.sort((a, b) => (a.priority || 9) - (b.priority || 9));
+      renderAdminBigAlertModal();
     }
 
-    function showNextAdminBigAlert() {
-      if (!_adminBigAlertQueue.length) {
-        _adminBigAlertShowing = false;
-        document.getElementById('adminBigEventModal').classList.add('hidden');
+    function renderAdminBigAlertModal() {
+      const modal = document.getElementById('adminBigEventModal');
+      if (!_activeAdminAlerts.length) {
+        modal.classList.add('hidden');
         return;
       }
 
-      const item = _adminBigAlertQueue.shift();
-      _adminBigAlertShowing = true;
-
-      const modal = document.getElementById('adminBigEventModal');
       const card = document.getElementById('adminBigEventCard');
       const header = document.getElementById('adminBigEventHeader');
       const icon = document.getElementById('adminBigEventIcon');
       const tag = document.getElementById('adminBigEventTag');
       const title = document.getElementById('adminBigEventTitle');
-      const userEl = document.getElementById('adminBigEventUser');
-      const unitEl = document.getElementById('adminBigEventUnit');
-      const detailBox = document.getElementById('adminBigEventDetailBox');
+      const countBadge = document.getElementById('adminBigEventCountBadge');
+      const singleBody = document.getElementById('adminBigEventSingleBody');
+      const listBody = document.getElementById('adminBigEventListBody');
+
+      const violCount = _activeAdminAlerts.filter(x => x.type === 'violation').length;
+      const warnCount = _activeAdminAlerts.filter(x => x.type === 'warning').length;
+      const passCount = _activeAdminAlerts.filter(x => x.type === 'pass').length;
+      const topType = violCount > 0 ? 'violation' : (warnCount > 0 ? 'warning' : 'pass');
 
       card.classList.remove('admin-alert-pop', 'admin-violation-glow');
       void card.offsetWidth;
 
-      if (item.type === 'violation') {
-        card.className = 'bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-4 border-red-600 admin-violation-glow';
-        header.className = 'p-6 text-center text-white bg-gradient-to-br from-red-700 via-red-600 to-rose-700 relative';
+      if (topType === 'violation') {
+        card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-red-600 flex flex-col max-h-[88vh] admin-violation-glow';
+        header.className = 'p-5 text-center text-white bg-gradient-to-br from-red-700 via-red-600 to-rose-700 relative shrink-0';
         icon.innerHTML = '<i class="fa-solid fa-ban animate-bounce"></i>';
-        detailBox.className = 'p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-sm sm:text-base font-bold leading-relaxed';
-      } else if (item.type === 'warning') {
-        card.className = 'bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-4 border-amber-500 admin-alert-pop';
-        header.className = 'p-6 text-center text-white bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 relative';
+      } else if (topType === 'warning') {
+        card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-amber-500 flex flex-col max-h-[88vh] admin-alert-pop';
+        header.className = 'p-5 text-center text-white bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 relative shrink-0';
         icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation animate-bounce"></i>';
-        detailBox.className = 'p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-sm sm:text-base font-bold leading-relaxed';
       } else {
-        card.className = 'bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-4 border-emerald-500 admin-alert-pop';
-        header.className = 'p-6 text-center text-white military-gradient relative';
+        card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-emerald-500 flex flex-col max-h-[88vh] admin-alert-pop';
+        header.className = 'p-5 text-center text-white military-gradient relative shrink-0';
         icon.innerHTML = '<i class="fa-solid fa-trophy text-amber-300 animate-bounce"></i>';
-        detailBox.className = 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 text-sm sm:text-base font-semibold leading-relaxed';
       }
 
-      tag.textContent = item.tag;
-      title.textContent = item.title;
-      userEl.textContent = item.userText;
-      unitEl.textContent = item.unitText;
-      detailBox.innerHTML = item.detailHtml;
+      if (_activeAdminAlerts.length === 1) {
+        const item = _activeAdminAlerts[0];
+        countBadge.classList.add('hidden');
+        singleBody.classList.remove('hidden');
+        listBody.classList.add('hidden');
 
-      updateAdminBigAlertQueueBadge();
+        tag.textContent = item.tag;
+        title.textContent = item.title;
+        document.getElementById('adminBigEventUser').textContent = item.userText;
+        document.getElementById('adminBigEventUnit').textContent = item.unitText;
+        const detailBox = document.getElementById('adminBigEventDetailBox');
+        detailBox.className = item.type === 'violation'
+          ? 'p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-sm sm:text-base font-bold leading-relaxed'
+          : (item.type === 'warning'
+            ? 'p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-sm sm:text-base font-bold leading-relaxed'
+            : 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 text-sm sm:text-base font-semibold leading-relaxed');
+        detailBox.innerHTML = item.detailHtml;
+      } else {
+        singleBody.classList.add('hidden');
+        listBody.classList.remove('hidden');
+        countBadge.classList.remove('hidden');
+        countBadge.textContent = `${_activeAdminAlerts.length} quân nhân`;
+
+        const summaryParts = [];
+        if (violCount) summaryParts.push(`${violCount} vi phạm`);
+        if (warnCount) summaryParts.push(`${warnCount} cảnh cáo`);
+        if (passCount) summaryParts.push(`${passCount} đạt`);
+        tag.textContent = `TỔNG HỢP TỨC THỜI: ${summaryParts.join(' • ').toUpperCase()}`;
+
+        if (violCount > 0) title.textContent = `PHÁT HIỆN ${violCount + warnCount} TRƯỜNG HỢP VI PHẠM / CẢNH CÁO!`;
+        else if (warnCount > 0) title.textContent = `CẢNH CÁO ${warnCount} QUÂN NHÂN RỜI MÀN HÌNH!`;
+        else title.textContent = `CHÚC MỪNG ${passCount} QUÂN NHÂN ĐẠT YÊU CẦU!`;
+
+        listBody.innerHTML = _activeAdminAlerts.map(item => {
+          const rowCls = item.type === 'violation'
+            ? 'bg-red-50 border-red-300'
+            : (item.type === 'warning' ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-300');
+          const badgeCls = item.type === 'violation'
+            ? 'bg-red-600 text-white'
+            : (item.type === 'warning' ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600 text-white');
+          const rowIcon = item.type === 'violation'
+            ? '<i class="fa-solid fa-ban text-red-600"></i>'
+            : (item.type === 'warning' ? '<i class="fa-solid fa-triangle-exclamation text-amber-600"></i>' : '<i class="fa-solid fa-trophy text-emerald-600"></i>');
+          return `
+            <div class="p-3.5 rounded-2xl border-2 ${rowCls} flex items-start justify-between gap-3 text-left">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${rowIcon}
+                  <span class="font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(item.userText)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${badgeCls}">${escapeHtml(item.shortBadge)}</span>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mt-0.5">${escapeHtml(item.unitText)}</div>
+                <div class="text-xs text-slate-800 mt-1">${item.detailHtml}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
       modal.classList.remove('hidden');
-      playAdminAlertSound(item.type);
+      playAdminAlertSound(topType);
 
       if (_adminBigAlertTimer) clearTimeout(_adminBigAlertTimer);
       if (_adminBigAlertCountdownInt) clearInterval(_adminBigAlertCountdownInt);
 
-      let secLeft = item.autoCloseSec || 6;
+      let secLeft = _activeAdminAlerts.length > 1 ? 10 : (topType === 'violation' ? 9 : 6);
       const cdEl = document.getElementById('adminBigEventCountdown');
       if (cdEl) cdEl.textContent = secLeft;
 
@@ -2480,15 +2523,11 @@
     function closeAdminBigAlert() {
       if (_adminBigAlertTimer) { clearTimeout(_adminBigAlertTimer); _adminBigAlertTimer = null; }
       if (_adminBigAlertCountdownInt) { clearInterval(_adminBigAlertCountdownInt); _adminBigAlertCountdownInt = null; }
+      _activeAdminAlerts = [];
       document.getElementById('adminBigEventModal').classList.add('hidden');
-      _adminBigAlertShowing = false;
-      if (_adminBigAlertQueue.length > 0) {
-        setTimeout(() => showNextAdminBigAlert(), 220);
-      }
     }
 
     function clearAllAdminBigAlerts() {
-      _adminBigAlertQueue = [];
       closeAdminBigAlert();
     }
 
@@ -3514,37 +3553,38 @@
 
       const MIN_BLUR_DURATION_MS = 5000;
 
-      const cancelBlurCheck = () => {
-        if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
-        blurStartTime = 0;
+      const startBlurWatch = () => {
+        if (!examState.active || examState.submitted) return;
+        if (!blurStartTime) blurStartTime = Date.now();
+        if (!blurPendingTimer) {
+          blurPendingTimer = setTimeout(() => {
+            blurPendingTimer = null;
+            if (blurStartTime && examState.active && !examState.submitted) {
+              const duration = Date.now() - blurStartTime;
+              if (duration > MIN_BLUR_DURATION_MS) {
+                blurStartTime = 0;
+                handleVisibilityOrBlur();
+              }
+            }
+          }, MIN_BLUR_DURATION_MS + 1000);
+        }
       };
 
-      window.addEventListener('blur', () => {
-        if (!examState.active || examState.submitted) return;
-        blurStartTime = Date.now();
-      });
-
-      window.addEventListener('focus', () => {
-        if (!blurStartTime) { cancelBlurCheck(); return; }
-        const duration = Date.now() - blurStartTime;
-        if (duration > MIN_BLUR_DURATION_MS) {
-          handleVisibilityOrBlur();
-        }
-        blurStartTime = 0;
+      const stopBlurWatch = () => {
         if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
-      });
+        if (blurStartTime) {
+          const duration = Date.now() - blurStartTime;
+          blurStartTime = 0;
+          if (duration > MIN_BLUR_DURATION_MS) handleVisibilityOrBlur();
+        }
+      };
+
+      window.addEventListener('blur', startBlurWatch);
+      window.addEventListener('focus', stopBlurWatch);
 
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          if (examState.active && !examState.submitted) blurStartTime = Date.now();
-        } else {
-          if (blurStartTime) {
-            const duration = Date.now() - blurStartTime;
-            if (duration > MIN_BLUR_DURATION_MS) handleVisibilityOrBlur();
-            blurStartTime = 0;
-          }
-          if (blurPendingTimer) { clearTimeout(blurPendingTimer); blurPendingTimer = null; }
-        }
+        if (document.hidden) startBlurWatch();
+        else stopBlurWatch();
       });
 
       document.addEventListener('contextmenu', (e) => {
@@ -3555,7 +3595,12 @@
       window.addEventListener('keydown', (e) => {
         const isAdminOpen = !document.getElementById('screenAdmin').classList.contains('hidden');
         if (isAdminOpen) return;
-        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+        const k = e.key.toUpperCase();
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) ||
+          (e.ctrlKey && ['U', 'C', 'P', 'S'].includes(k))
+        ) {
           e.preventDefault();
           return false;
         }
