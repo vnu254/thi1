@@ -800,10 +800,7 @@
   <div id="adminBigEventModal" onclick="if(event.target===this) closeAdminBigAlert()" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[90] flex items-center justify-center p-4">
     <div id="adminBigEventCard" class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-red-600 flex flex-col max-h-[88vh]">
       <div id="adminBigEventHeader" class="p-5 text-center text-white bg-red-600 relative shrink-0">
-        <div id="adminBigEventCountBadge" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 text-xs font-extrabold">
-          0 quân nhân
-        </div>
-        <div id="adminBigEventIcon" class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center text-3xl mb-2 shadow-inner">
+          <div id="adminBigEventIcon" class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center text-3xl mb-2 shadow-inner">
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
         <div id="adminBigEventTag" class="inline-block px-3 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold uppercase tracking-widest mb-1">
@@ -825,12 +822,9 @@
         </div>
       </div>
 
-      <!-- Chế độ gộp nhiều người cùng lúc -->
-      <div id="adminBigEventListBody" class="hidden p-4 overflow-y-auto flex-1 space-y-2.5 bg-slate-50"></div>
-
-      <div class="p-4 bg-white border-t border-slate-200 flex items-center justify-center gap-3 shrink-0">
+<div class="p-4 bg-white border-t border-slate-200 flex items-center justify-center gap-3 shrink-0">
         <button type="button" onclick="closeAdminBigAlert()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition">
-          <i class="fa-solid fa-check mr-1.5"></i> Đã nắm (<span id="adminBigEventCountdown">5</span>s)
+          <i class="fa-solid fa-check mr-1.5"></i> Đã nắm <span>(<span id="adminBigEventCountdown">5</span>s)</span>
         </button>
       </div>
     </div>
@@ -3081,7 +3075,7 @@
           if (adminBigAlertsEnabled) {
             newBatch.push({
               key: `warn_${p.id}_${currWarn}`,
-              spokenName: p.user?.name,
+              spokenName: p.user?.name, spokenUnit: p.user?.unit, warnings: currWarn,
               correctCount: p.currentCorrect, totalQuestions: p.totalQuestions,
               type: 'warning',
               priority: 2,
@@ -3127,7 +3121,7 @@
           r.failedCritical ? 'Sai hoặc bỏ trống câu điểm liệt' : 'Chưa đủ số câu đúng theo yêu cầu';
         detail += '<br>' + reason;
       }
-      return { key: 'result_' + r.id, type, perfect, title, spokenName: r.user?.name, correctCount: r.correctCount, totalQuestions: r.totalQuestions, tag: 'KẾT QUẢ BÀI THI',
+      return { key: 'result_' + r.id, type, perfect, title, spokenName: r.user?.name, spokenUnit: r.user?.unit, correctCount: r.correctCount, totalQuestions: r.totalQuestions, tag: 'KẾT QUẢ BÀI THI',
         userText: ((r.user?.rank || '') + ' ' + (r.user?.name || '')).trim(),
         unitText: (r.user?.unit || '') + ' • ' + getVehicleDisplayLabel(r.vehicleType, r.licenseClass),
         detailHtml: detail };
@@ -3138,18 +3132,19 @@
     let adminSpeechToken = 0;
 
     function getAdminSpeechText(item) {
-      if (item.items) return '';
       const name = String(item.spokenName || item.userText || '').trim() || 'thí sinh';
+      const unit = String(item.spokenUnit || '').trim();
+      const person = name + (unit ? ', ' + unit + ',' : '');
       const correct = Number(item.correctCount), total = Number(item.totalQuestions);
       const hasScore = item.correctCount != null && Number.isInteger(correct) && Number.isInteger(total) &&
         total > 0 && correct >= 0 && correct <= total;
-      const score = hasScore ? (item.type === 'warning' ? ' Hiện đúng ' : ' Đúng ') +
-        correct + ' trên ' + total + ' câu.' : '';
-      if (item.type === 'pass') return 'Chúc mừng đồng chí ' + name +
+      const score = hasScore ? ' Đúng ' + correct + ' trên ' + total + ' câu.' : '';
+      if (item.type === 'pass') return 'Chúc mừng đồng chí ' + person +
         (item.perfect ? ' hoàn thành xuất sắc.' : ' đạt yêu cầu.') + score;
-      if (item.type === 'fail') return 'Đồng chí ' + name + ' chưa đạt yêu cầu.' + score;
-      if (item.type === 'warning') return 'Đồng chí ' + name + ' vừa thoát màn hình thi.' + score;
-      return 'Đồng chí ' + name + ' vi phạm quy chế thi.' + score;
+      if (item.type === 'fail') return 'Đồng chí ' + person + ' chưa đạt yêu cầu.' + score;
+      if (item.type === 'warning') return 'Đồng chí ' + person + ' vừa rời màn hình thi.' +
+        (Number(item.warnings) > 0 ? ' Cảnh cáo lần ' + Number(item.warnings) + '.' : '');
+      return 'Đồng chí ' + person + ' vi phạm quy chế thi.' + score;
     }
 
     function playAdminFireworks() {
@@ -3187,17 +3182,16 @@
       }
     }
 
-    function playAdminNotification(item) {
-      if (item.items) return;
-      if (item.type === 'pass' && item.perfect) {
-        playAdminFireworks();
-        speakAdminMessage(getAdminSpeechText(item));
-      } else if (!speakAdminMessage(getAdminSpeechText(item), () => playAdminAlertSound(item.type))) {
-        playAdminAlertSound(item.type);
-      }
+    function playAdminNotification(item, onFinished) {
+      const perfect = item.type === 'pass' && item.perfect;
+      if (perfect) playAdminFireworks();
+      const fallback = () => { if (!perfect) playAdminAlertSound(item.type); };
+      const started = speakAdminMessage(getAdminSpeechText(item), fallback, onFinished);
+      if (!started) { fallback(); onFinished?.(); }
+      return started;
     }
 
-    function speakAdminMessage(text, onError) {
+    function speakAdminMessage(text, onError, onFinished) {
       const synth = window.speechSynthesis;
       if (!adminVoiceEnabled || !text || !synth || typeof SpeechSynthesisUtterance !== 'function') return false;
       const utterance = new SpeechSynthesisUtterance(text);
@@ -3207,14 +3201,16 @@
       utterance.lang = 'vi-VN';
       utterance.rate = 1.12;
       const token = adminSpeechToken;
-      const release = () => { if (token === adminSpeechToken) adminSpeechPending = Math.max(0, adminSpeechPending - 1); };
-      utterance.onend = release;
-      utterance.onerror = event => {
-        release();
-        if (token === adminSpeechToken && !['canceled','interrupted'].includes(event.error)) onError?.();
+      const finish = error => {
+        if (token !== adminSpeechToken) return;
+        adminSpeechPending = Math.max(0, adminSpeechPending - 1);
+        if (error && !['canceled','interrupted'].includes(error)) onError?.();
+        onFinished?.();
       };
+      utterance.onend = () => finish();
+      utterance.onerror = event => finish(event.error);
       try { adminSpeechPending++; synth.speak(utterance); return true; }
-      catch { release(); return false; }
+      catch { adminSpeechPending = Math.max(0, adminSpeechPending - 1); return false; }
     }
 
     function stopAdminVoice() {
@@ -3253,14 +3249,6 @@
       excellent: ['border-yellow-400', 'bg-yellow-800', 'fa-trophy', 'bg-yellow-50 border-yellow-400 text-yellow-950']
     };
 
-    function groupAdminAlerts(items) {
-      const type = items.some(item => item.type === 'violation') ? 'violation' :
-        items.some(item => item.type === 'warning') ? 'warning' :
-        items.some(item => item.type === 'fail') ? 'fail' : 'pass';
-      return { key: 'group_' + items[0].key, type, items,
-        title: items.length + ' THÔNG BÁO MỚI', tag: 'TỔNG HỢP CHỈ HUY' };
-    }
-
     function pushAdminBigAlertBatch(newItems) {
       const keys = new Set(_activeAdminAlerts.map(item => item.key));
       const fresh = [];
@@ -3269,16 +3257,16 @@
         keys.add(item.key);
         fresh.push(item);
       }
-      if (fresh.length > 1) _activeAdminAlerts.push(groupAdminAlerts(fresh));
       _activeAdminAlerts.push(...fresh);
       if (!_adminBigAlertTimer && !_adminAlertGapTimer) renderAdminBigAlertModal();
     }
 
     let _adminAlertGapTimer = null;
+    let _adminAlertSpeechTimer = null;
     function renderAdminBigAlertModal() {
       const item = _activeAdminAlerts[0];
       if (!item) return;
-      const [border, background, symbol, detailColors] = ADMIN_ALERT_COLORS[item.perfect && !item.items ? 'excellent' : item.type];
+      const [border, background, symbol, detailColors] = ADMIN_ALERT_COLORS[item.perfect ? 'excellent' : item.type];
       const el = id => document.getElementById(id);
       const card = el('adminBigEventCard');
       card.classList.remove('admin-alert-pop', 'admin-violation-glow');
@@ -3286,34 +3274,23 @@
       card.className = 'bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 flex flex-col max-h-[88vh] ' +
         border + (item.type === 'violation' ? ' admin-violation-glow' : ' admin-alert-pop');
       el('adminBigEventHeader').className = 'p-5 text-center text-white relative shrink-0 ' + background;
-      el('adminBigEventIcon').innerHTML = '<i class="fa-solid ' +
-        (item.items ? 'fa-list-check' : item.perfect ? 'fa-trophy' : symbol) + '"></i>';
+      el('adminBigEventIcon').innerHTML = '<i class="fa-solid ' + symbol + '"></i>';
       el('adminBigEventTag').textContent = item.tag;
       el('adminBigEventTitle').textContent = item.title;
-      el('adminBigEventSingleBody').classList.toggle('hidden', !!item.items);
-      const list = el('adminBigEventListBody');
-      list.classList.toggle('hidden', !item.items);
-      if (item.items) {
-        list.innerHTML = item.items.map(row => {
-          const rowColors = ADMIN_ALERT_COLORS[row.perfect ? 'excellent' : row.type][3];
-          return '<div class="p-3 rounded-xl border ' + rowColors + '">' +
-            '<div class="font-extrabold">' + escapeHtml(row.userText) + '</div>' +
-            '<div class="text-xs font-bold">' + escapeHtml(row.title) + '</div>' +
-            '<div class="text-xs mt-1">' + row.detailHtml + '</div></div>';
-        }).join('');
-        list.scrollTop = 0;
-      } else {
-        list.innerHTML = '';
-        el('adminBigEventUser').textContent = item.userText;
-        el('adminBigEventUnit').textContent = item.unitText;
-        const detail = el('adminBigEventDetailBox');
-        detail.className = 'p-4 rounded-2xl border-2 text-sm sm:text-base font-semibold leading-relaxed ' + detailColors;
-        detail.innerHTML = item.detailHtml;
-      }
+      el('adminBigEventUser').textContent = item.userText;
+      el('adminBigEventUnit').textContent = item.unitText;
+      const detail = el('adminBigEventDetailBox');
+      detail.className = 'p-4 rounded-2xl border-2 text-sm sm:text-base font-semibold leading-relaxed ' + detailColors;
+      detail.innerHTML = item.detailHtml;
       const countdown = el('adminBigEventCountdown');
       countdown.textContent = ADMIN_ALERT_SECONDS;
       el('adminBigEventModal').classList.remove('hidden');
-      playAdminNotification(item);
+      countdown.parentElement.hidden = false;
+      let displayReady = false;
+      let speechReady = false;
+      const advanceWhenReady = () => {
+        if (_activeAdminAlerts[0] === item && displayReady && speechReady) closeAdminBigAlert(true);
+      };
       const deadline = Date.now() + ADMIN_ALERT_SECONDS * 1000;
       const tick = () => {
         const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -3322,14 +3299,32 @@
         _adminBigAlertCountdownInt = setTimeout(tick, 1000);
       };
       _adminBigAlertCountdownInt = setTimeout(tick, 1000);
-      _adminBigAlertTimer = setTimeout(() => closeAdminBigAlert(true), ADMIN_ALERT_SECONDS * 1000);
+      _adminBigAlertTimer = setTimeout(() => {
+        displayReady = true;
+        countdown.parentElement.hidden = true;
+        advanceWhenReady();
+      }, ADMIN_ALERT_SECONDS * 1000);
+      _adminAlertSpeechTimer = setTimeout(() => {
+        if (_activeAdminAlerts[0] !== item) return;
+        stopAdminVoice();
+        speechReady = true;
+        advanceWhenReady();
+      }, 25000);
+      playAdminNotification(item, () => {
+        if (_activeAdminAlerts[0] !== item) return;
+        clearTimeout(_adminAlertSpeechTimer);
+        _adminAlertSpeechTimer = null;
+        speechReady = true;
+        advanceWhenReady();
+      });
     }
 
     function hideAdminBigAlert() {
       clearTimeout(_adminBigAlertTimer);
       clearTimeout(_adminBigAlertCountdownInt);
       clearTimeout(_adminAlertGapTimer);
-      _adminBigAlertTimer = _adminBigAlertCountdownInt = _adminAlertGapTimer = null;
+      clearTimeout(_adminAlertSpeechTimer);
+      _adminBigAlertTimer = _adminBigAlertCountdownInt = _adminAlertGapTimer = _adminAlertSpeechTimer = null;
       document.getElementById('adminBigEventModal').classList.add('hidden');
     }
 
