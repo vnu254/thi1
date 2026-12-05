@@ -1458,27 +1458,57 @@
       return `uk_${Math.abs(hash).toString(36)}_${raw.length}`;
     }
 
+    const DEFAULT_OVERRIDE = Object.freeze({ showHint: false, ignoreBlur: false, ignoreViolation: false, ignoreCritical: false });
     let _overrideCache = null, _overrideCacheAt = 0;
-    function getUserOverride(userKey) {
-      const DEFAULT = { showHint: false, ignoreBlur: false, ignoreViolation: false, ignoreCritical: false };
+    function getOverrideMap() {
       if (!_overrideCache || Date.now() - _overrideCacheAt > 2000) {
         const map = getLocalList(STORAGE_KEYS.OVERRIDES, {});
         _overrideCache = (map && typeof map === 'object') ? map : {};
         _overrideCacheAt = Date.now();
       }
-      return _overrideCache[userKey] || DEFAULT;
+      return _overrideCache;
     }
+
+    function getUserOverride(attemptId) {
+      return getOverrideMap()[attemptId] || DEFAULT_OVERRIDE;
+    }
+
+    function getRecordOverride(record) {
+      const map = getOverrideMap();
+      const scoped = map[record.id];
+      const saved = record.adminOverrides;
+      if (saved && Number(saved.updatedAt || 0) > Number(scoped?.updatedAt || 0)) return saved;
+      return scoped || saved || (record.overrideScope !== 'attempt' && map[record.userKey]) || DEFAULT_OVERRIDE;
+    }
+
     function invalidateOverrideCache() { _overrideCache = null; _overrideCacheAt = 0; }
 
-    async function saveUserOverride(userKey, overrideObj) {
-      invalidateOverrideCache();
+    function cacheAttemptOverride(id, value) {
       const map = getLocalList(STORAGE_KEYS.OVERRIDES, {});
-      const safeMap = (map && typeof map === 'object') ? map : {};
-      safeMap[userKey] = { ...getUserOverride(userKey), ...overrideObj, updatedAt: Date.now() };
-      setLocalList(STORAGE_KEYS.OVERRIDES, safeMap);
+      if (value) map[id] = value;
+      else delete map[id];
+      setLocalList(STORAGE_KEYS.OVERRIDES, map);
       invalidateOverrideCache();
-      invalidateEvalCache();
-      return await pushCloudNode(`overrides/${encodeURIComponent(userKey)}`, safeMap[userKey]);
+      invalidateEvalCache(id);
+    }
+
+    async function saveUserOverride(id, changes, initial) {
+      const base = getFirebaseBase();
+      const path = 'overrides/' + encodeURIComponent(id);
+      try {
+        const remote = base ? await readConditional(base, path) : null;
+        const prior = remote?.value || initial || getUserOverride(id);
+        const next = { ...DEFAULT_OVERRIDE, ...prior, ...changes, updatedAt: Math.max(Date.now(), Number(prior.updatedAt || 0) + 1) };
+        if (base) {
+          const res = await writeConditional(base, path, next, remote.etag);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        }
+        cacheAttemptOverride(id, next);
+        return true;
+      } catch (error) {
+        _showAppToast('Chưa lưu được tùy chọn của bài thi: ' + error.message, 'error');
+        return false;
+      }
     }
 
     function updateHeaderBadges() {
@@ -2332,7 +2362,7 @@
 
       const usedSec = Math.min(examState.durationSec, Math.max(1, Math.round((Date.now() - examState.startTimeMs) / 1000)));
       const baseRecord = remoteRecord ? fromCloudResultRecord(remoteRecord) : toCompactResultRecord({
-        id: examState.participantId, userKey: examState.userKey,
+        id: examState.participantId, userKey: examState.userKey, overrideScope: 'attempt',
         sessionNumber: examState.sessionNumber, roomCode: examState.roomCode,
         user: examState.user, vehicleType: examState.vehicleType,
         licenseClass: examState.licenseClass, passScore: examState.passScore, bankVersion: examState.bankVersion,
@@ -2364,22 +2394,20 @@
       if (base) {
         try {
           const [ovRes, editRes] = await Promise.all([
-            fetchWithTimeout(`${base}/overrides/${encodeURIComponent(state.userKey)}.json`, { timeout: 10000 }),
+            fetchWithTimeout(`${base}/overrides/${encodeURIComponent(state.participantId)}.json`, { timeout: 10000 }),
             fetchWithTimeout(`${base}/adminEdits/${state.participantId}.json`, { timeout: 10000 })
           ]);
           if (state !== examState || !state.active || state.submitted) return;
           if (ovRes.ok) {
             const remoteOv = await ovRes.json();
             if (state !== examState || !state.active || state.submitted) return;
+            const prior = getUserOverride(state.participantId);
             if (remoteOv && typeof remoteOv === 'object') {
-              const map = getLocalList(STORAGE_KEYS.OVERRIDES, {});
-              const safeMap = (map && typeof map === 'object') ? map : {};
-              const prevHint = safeMap[state.userKey]?.showHint;
-              safeMap[state.userKey] = remoteOv;
-              setLocalList(STORAGE_KEYS.OVERRIDES, safeMap);
-              invalidateOverrideCache();
-              if (prevHint !== remoteOv.showHint) renderCurrentQuestion();
+              cacheAttemptOverride(state.participantId, remoteOv);
+            } else if (prior !== DEFAULT_OVERRIDE) {
+              cacheAttemptOverride(state.participantId, null);
             }
+            if (!!prior.showHint !== !!remoteOv?.showHint) renderCurrentQuestion();
           }
           if (!state.active || state.submitted) return;
           if (editRes.ok) {
@@ -2503,7 +2531,7 @@
         flagBtn.innerHTML = '<i class="fa-regular fa-flag mr-1"></i>Đánh dấu';
       }
 
-      const override = getUserOverride(examState.userKey);
+      const override = getUserOverride(examState.participantId);
       const hintBanner = document.getElementById('qAdminSecretHintBanner');
       if (override && override.showHint) {
         hintBanner.classList.remove('hidden');
@@ -2759,8 +2787,8 @@
     function handleVisibilityOrBlur() {
       if (!examState.active || examState.submitted) return;
       if (isUnloading) return;
-      const override = getUserOverride(examState.userKey);
-      if (override.ignoreBlur || override.ignoreViolation) return;
+      const override = getUserOverride(examState.participantId);
+      if (override.ignoreBlur) return;
 
       const elapsed = Date.now() - examState.startTimeMs;
       if (elapsed < 3000) return;
@@ -2821,7 +2849,7 @@
     function evaluateSubmissionRecord(record) {
       try {
         if (!record || typeof record !== 'object') return record;
-        const override = getUserOverride(record.userKey);
+        const override = getRecordOverride(record);
         const ovSig = `${override.ignoreCritical ? 1 : 0}${override.ignoreViolation ? 1 : 0}`;
         const cacheKey = `${record.id}|${record.submittedAt || 0}|${record.adminModifiedAt || 0}|${ovSig}`;
         if (_evalCache.has(cacheKey)) return _evalCache.get(cacheKey);
@@ -2888,7 +2916,7 @@
 
       const usedSec = Math.min(examState.durationSec, Math.max(1, Math.round((Date.now() - examState.startTimeMs) / 1000)));
       const rawRecord = {
-        id: examState.participantId, userKey: examState.userKey,
+        id: examState.participantId, userKey: examState.userKey, overrideScope: 'attempt',
         sessionNumber: lockedSession, roomCode: lockedRoom,
         user: examState.user, vehicleType: examState.vehicleType,
         licenseClass: examState.licenseClass, passScore: examState.passScore, bankVersion: examState.bankVersion,
@@ -3820,7 +3848,7 @@
         } else {
           tbody.innerHTML = filtered.map(r => {
             const canRetake = safeRetake[r.userKey] === true;
-            const ov = getUserOverride(r.userKey);
+            const ov = getRecordOverride(r);
             const safeRid = escapeAttr(r.id);
             const safeUKey = escapeAttr(r.userKey);
             const safeName = escapeAttr(r.user?.name || '');
@@ -3982,8 +4010,8 @@
       renderAdminDashboard();
     }
 
-    function refreshAdminContextMenuBadges(userKey) {
-      const ov = getUserOverride(userKey);
+    function refreshAdminContextMenuBadges(record, isLive) {
+      const ov = isLive ? getUserOverride(record.id) : getRecordOverride(record);
       const setBadge = (elId, active) => {
         const el = document.getElementById(elId);
         if (!el) return;
@@ -4012,7 +4040,7 @@
 
       document.getElementById('ctxTargetUserName').textContent = `${targetObj.user?.rank || ''} ${targetObj.user?.name || ''} (${targetObj.user?.unit || ''})`;
       document.getElementById('ctxTargetUserType').textContent = isLive ? '● Đang làm bài trực tiếp' : '● Đã nộp bài (Chỉnh hậu kiểm)';
-      refreshAdminContextMenuBadges(userKey);
+      refreshAdminContextMenuBadges(targetObj, isLive);
 
       const btnRemove = document.getElementById('ctxBtnRemoveLive');
       if (btnRemove) btnRemove.classList.toggle('hidden', !isLive);
@@ -4044,17 +4072,18 @@
     }
 
     async function execAdminHiddenAction(action) {
-      const { id, userKey, isLive } = ctxMenuTarget;
-      if (!userKey) return;
-      const ov = getUserOverride(userKey);
+      const { id, isLive } = ctxMenuTarget;
+      const storageKey = isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS;
+      const item = getLocalList(storageKey, []).find(row => row?.id === id);
+      if (!item) return;
+      const ov = isLive ? getUserOverride(id) : getRecordOverride(item);
 
-      if (action === 'toggle_hint') await saveUserOverride(userKey, { showHint: !ov.showHint });
-      else if (action === 'toggle_ignore_blur') await saveUserOverride(userKey, { ignoreBlur: !ov.ignoreBlur });
-      else if (action === 'toggle_ignore_violation') await saveUserOverride(userKey, { ignoreViolation: !ov.ignoreViolation });
-      else if (action === 'toggle_ignore_critical') await saveUserOverride(userKey, { ignoreCritical: !ov.ignoreCritical });
+      if (action === 'toggle_hint') await saveUserOverride(id, { showHint: !ov.showHint }, ov);
+      else if (action === 'toggle_ignore_blur') await saveUserOverride(id, { ignoreBlur: !ov.ignoreBlur }, ov);
+      else if (action === 'toggle_ignore_violation') await saveUserOverride(id, { ignoreViolation: !ov.ignoreViolation }, ov);
+      else if (action === 'toggle_ignore_critical') await saveUserOverride(id, { ignoreCritical: !ov.ignoreCritical }, ov);
       else if (action === 'force_pass') {
-        await saveUserOverride(userKey, { ignoreBlur: true, ignoreViolation: true, ignoreCritical: true });
-        await applyForcePassScoreToTarget(id, isLive);
+        if (!await applyForcePassScoreToTarget(id, isLive)) return;
         hideAdminParticipantContextMenu();
         renderAdminDashboard();
         return;
@@ -4075,7 +4104,7 @@
         return;
       }
       // Cập nhật nhãn BẬT/TẮT tại chỗ — không làm nhảy vị trí menu hay bị chặn 400ms
-      refreshAdminContextMenuBadges(userKey);
+      if (ctxMenuTarget.id === id) refreshAdminContextMenuBadges(item, isLive);
       renderAdminDashboard();
     }
 
@@ -4087,7 +4116,10 @@
       ctxMenuTarget = { id: recordId, userKey: item.userKey, isLive: true };
       document.getElementById('forceEndTargetName').textContent = `${item.user?.rank || ''} ${item.user?.name || ''} (${item.user?.unit || ''})`;
       const resolvedQs = resolveItemQuestions(item);
-      const maxQ = resolvedQs.length || item.totalQuestions || 25;
+      if (!hasCompleteQuestionSet(item, resolvedQs)) {
+        alert('Không có đủ đề gốc đúng phiên bản để kết thúc và đặt số câu đúng.'); return;
+      }
+      const maxQ = resolvedQs.length;
       document.getElementById('forceEndMaxScore').textContent = `/ ${maxQ} câu`;
       document.getElementById('inpForceEndScore').max = maxQ;
       document.getElementById('inpForceEndScore').value = getPassScoreFor(item.vehicleType || 'moto', item.licenseClass, item.passScore);
@@ -4105,7 +4137,11 @@
       if (!item) { alert('Không tìm thấy thí sinh!'); closeForceEndModal(); return; }
 
       const resolvedQs = resolveItemQuestions(item);
-      const maxQ = resolvedQs.length || item.totalQuestions || 0;
+      if (!hasCompleteQuestionSet(item, resolvedQs)) {
+        alert('Không gửi lệnh: không có đủ đề gốc đúng phiên bản.'); return;
+      }
+      const maxQ = resolvedQs.length;
+      if (!Number.isFinite(targetCorrect)) { alert('Hãy nhập số câu đúng hợp lệ.'); return; }
       const finalTarget = Math.min(maxQ, targetCorrect);
       const forcedAnswers = buildAnswersForTargetScore(resolvedQs, normalizeAnswersMap(item.answers), finalTarget);
       const base = getFirebaseBase();
@@ -4143,40 +4179,70 @@
       return newAns;
     }
 
-    async function applyForcePassScoreToTarget(recordId, isLive) {
-      const storageKey = isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS;
-      const list = getLocalList(storageKey, []);
-      const safeList = Array.isArray(list) ? list : [];
-      const idx = safeList.findIndex(x => x && x.id === recordId);
-      if (idx < 0) return;
-      const item = safeList[idx];
-      const cfg = VEHICLE_CONFIG[item.vehicleType || 'moto'];
-      const passReq = getPassScoreFor(item.vehicleType || 'moto', item.licenseClass, item.passScore);
-      const targetScore = Math.min(cfg.totalQuestions, passReq + 2);
-      const resolvedQs = resolveItemQuestions(item);
-      item.answers = buildAnswersForTargetScore(resolvedQs, item.answers, targetScore);
-      const modAt = Date.now();
-      item.adminModifiedAt = modAt;
+    function hasCompleteQuestionSet(item, questions) {
+      const config = VEHICLE_CONFIG[item.vehicleType || 'moto'];
+      return !!config && questions.length === config.totalQuestions &&
+        new Set(questions.map(q => Number(q.id))).size === config.totalQuestions &&
+        questions.filter(q => q.critical).length === 1;
+    }
 
-      if (!isLive) {
-        invalidateEvalCache(item.id);
-        safeList[idx] = toCompactResultRecord(evaluateSubmissionRecord(item));
-        setLocalList(storageKey, safeList);
-        const res = await updatePublishedResult(safeList[idx]);
-        if (res.ok) pushCloudNode('meta/lastResultModAt', modAt, { retries: 0 });
-        else _showAppToast(`⚠ Lưu điểm đặc cách lên Cloud thất bại (${res.errorText || 'Lỗi mạng'})`, 'error');
-      } else {
-        item.answeredCount = countValidAnswers(item.answers);
-        item.currentCorrect = targetScore;
-        safeList[idx] = item;
-        setLocalList(storageKey, safeList);
-        // Ghi qua nhánh riêng adminEdits/{id} để không bị heartbeat của thí sinh ghi đè
-        const res = await pushCloudNode(`adminEdits/${item.id}`, {
-          answers: encodeAnswersForCloud(item.answers),
-          adminModifiedAt: modAt
-        }, { retries: 1 });
-        if (!res.ok) _showAppToast(`⚠ Gửi can thiệp Live lên Cloud thất bại (${res.errorText || 'Lỗi mạng'})`, 'error');
+    async function saveAdminScoring(item, questions, answers, isLive, overrideChanges) {
+      const id = item.id;
+      if (!hasCompleteQuestionSet(item, questions)) {
+        _showAppToast('Không sửa bài: thiếu đề gốc hoặc ngân hàng câu hỏi khác phiên bản.', 'error');
+        return false;
       }
+      const storageKey = isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS;
+      const prior = isLive ? getUserOverride(id) : getRecordOverride(item);
+      const changedAt = Math.max(Date.now(), Number(item.adminModifiedAt || 0) + 1, Number(prior.updatedAt || 0) + 1);
+      const override = overrideChanges ? { ...DEFAULT_OVERRIDE, ...prior, ...overrideChanges, updatedAt: changedAt } : null;
+      const validAnswers = {};
+      for (const q of questions) {
+        const value = answers[q.id];
+        if (Number.isInteger(value) && value >= 0 && value < q.options.length) validAnswers[q.id] = value;
+      }
+      const next = { ...item, answers: validAnswers, adminModifiedAt: changedAt };
+      if (isLive) {
+        next.answeredCount = Object.keys(validAnswers).length;
+        next.currentCorrect = questions.filter(q => validAnswers[q.id] === Number(q.a)).length;
+      }
+      if (override && !isLive) next.adminOverrides = override;
+      invalidateEvalCache(id);
+      const record = isLive ? next : toCompactResultRecord(evaluateSubmissionRecord(next));
+      const base = getFirebaseBase();
+      if (base) {
+        let response;
+        if (isLive) {
+          const edit = { answers: encodeAnswersForCloud(validAnswers), adminModifiedAt: changedAt };
+          response = override
+            ? await patchCloudNode('', { ['adminEdits/' + id]: edit, ['overrides/' + id]: override })
+            : await pushCloudNode('adminEdits/' + id, edit);
+        } else response = await updatePublishedResult(record);
+        if (!response.ok) {
+          invalidateEvalCache(id);
+          _showAppToast('Chưa sửa được bài trên Cloud: ' + (response.errorText || 'Lỗi mạng'), 'error');
+          return false;
+        }
+        if (!isLive) await pushCloudNode('meta/lastResultModAt', changedAt);
+      }
+      const latest = getLocalList(storageKey, []);
+      const rows = latest.map(row => row?.id === id && Number(row.adminModifiedAt || 0) < changedAt
+        ? { ...row, ...record } : row);
+      setLocalList(storageKey, rows);
+      if (override && isLive) cacheAttemptOverride(id, override);
+      return true;
+    }
+
+    async function applyForcePassScoreToTarget(recordId, isLive) {
+      const list = getLocalList(isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS, []);
+      const item = list.find(row => row?.id === recordId);
+      if (!item) return false;
+      const questions = resolveItemQuestions(item);
+      const passReq = getPassScoreFor(item.vehicleType || 'moto', item.licenseClass, item.passScore);
+      const answers = buildAnswersForTargetScore(questions, item.answers, Math.min(questions.length, passReq + 2));
+      return saveAdminScoring(item, questions, answers, isLive, {
+        ignoreBlur: true, ignoreViolation: true, ignoreCritical: true
+      });
     }
 
     function openCustomScoreModal(recordId, isLive) {
@@ -4240,44 +4306,13 @@
     }
 
     async function saveCustomScoreChanges() {
-      const storageKey = ctxMenuTarget.isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS;
-      const list = getLocalList(storageKey, []);
-      const safeList = Array.isArray(list) ? list : [];
-      const idx = safeList.findIndex(x => x && x.id === ctxMenuTarget.id);
-      if (idx < 0) return;
-      const cleanAnswers = normalizeAnswersMap(tempCustomAnswers);
-      const modAt = Date.now();
-      safeList[idx].answers = cleanAnswers;
-      safeList[idx].adminModifiedAt = modAt;
-
-      if (!ctxMenuTarget.isLive) {
-        invalidateEvalCache(safeList[idx].id);
-        safeList[idx] = toCompactResultRecord(evaluateSubmissionRecord(safeList[idx]));
-        setLocalList(storageKey, safeList);
-        if (getFirebaseBase()) {
-          const res = await updatePublishedResult(safeList[idx]);
-          if (res.ok) pushCloudNode('meta/lastResultModAt', modAt, { retries: 0 });
-          else _showAppToast(`⚠ Lưu sửa điểm lên Cloud thất bại (${res.errorText || 'Lỗi mạng'})`, 'error');
-        }
-      } else {
-        const resolvedQs = resolveItemQuestions(safeList[idx]);
-        safeList[idx].answeredCount = Object.keys(cleanAnswers).length;
-        let rightCount = 0;
-        resolvedQs.forEach(q => {
-          const ua = cleanAnswers[String(q.id)];
-          if (isValidAnswer(ua) && Number(ua) === Number(q.a)) rightCount++;
-        });
-        safeList[idx].currentCorrect = rightCount;
-        setLocalList(storageKey, safeList);
-        if (getFirebaseBase()) {
-          const res = await pushCloudNode(`adminEdits/${safeList[idx].id}`, {
-            answers: encodeAnswersForCloud(cleanAnswers),
-            adminModifiedAt: modAt
-          }, { retries: 1 });
-          if (!res.ok) _showAppToast(`⚠ Gửi đáp án sửa xuống máy thí sinh thất bại (${res.errorText || 'Lỗi mạng'})`, 'error');
-        }
-      }
-      closeCustomScoreModal();
+      const { id, isLive } = ctxMenuTarget;
+      const list = getLocalList(isLive ? STORAGE_KEYS.LIVE : STORAGE_KEYS.RESULTS, []);
+      const item = list.find(row => row?.id === id);
+      if (!item) return;
+      const saved = await saveAdminScoring(item, resolveItemQuestions(item), normalizeAnswersMap(tempCustomAnswers), isLive);
+      if (!saved) return;
+      if (ctxMenuTarget.id === id) closeCustomScoreModal();
       renderAdminDashboard();
     }
 
@@ -4294,7 +4329,7 @@
       const usedSec = Math.max(1, Math.round((Date.now() - (item.startTimeMs || Date.now())) / 1000));
       const qs = resolveItemQuestions(item);
       const rawRecord = {
-        id: item.id, userKey: item.userKey,
+        id: item.id, userKey: item.userKey, overrideScope: 'attempt',
         sessionNumber: Number(item.sessionNumber || appSettings.sessionNumber || 1),
         roomCode: (item.roomCode || appSettings.roomCode || 'TD176').toUpperCase(),
         user: item.user, vehicleType: item.vehicleType || 'moto', bankVersion: item.bankVersion,
@@ -4807,15 +4842,16 @@
         alert('Mã phòng hoặc URL HTTPS của Firebase Realtime Database không hợp lệ.');
         return;
       }
+      const pinInput = document.getElementById('cfgNewAdminPin');
+      const newPin = pinInput.value.trim();
+      if (newPin && newPin.length < 4) { alert('Mã PIN mới phải có ít nhất 4 ký tự!'); return; }
       appSettings.imageBasePath = document.getElementById('cfgImageBasePath').value.trim();
       appSettings.roomCode = roomCode;
       appSettings.firebaseUrl = firebaseUrl;
       appSettings.webhookUrl = document.getElementById('cfgWebhookUrl').value.trim();
-      const newPin = document.getElementById('cfgNewAdminPin').value.trim();
       if (newPin) {
-        if (newPin.length < 4) { alert('Mã PIN mới phải có ít nhất 4 ký tự!'); return; }
         appSettings.adminPinHash = sha256Hex(newPin);
-        document.getElementById('cfgNewAdminPin').value = '';
+        pinInput.value = '';
       }
       const res = await saveSettings(true);
       await forcePullCloudData(false);
@@ -4833,7 +4869,7 @@
       const getReasonNote = (r) => {
         if (r.passed) return 'Đạt yêu cầu';
         if (r.violated) return r.submitReason === 'kick' ? 'Bị Chỉ huy đình chỉ' : `Vi phạm quy chế (${r.warnings || 4}/4)`;
-        if (r.failedCritical) return 'Sai câu điểm sai câu điểm liệt:';
+        if (r.failedCritical) return 'Sai câu điểm liệt';
         return `Chưa đủ ${r.passScore}/${r.totalQuestions} câu`;
       };
       const rows = filtered.map((r, i) => ({
